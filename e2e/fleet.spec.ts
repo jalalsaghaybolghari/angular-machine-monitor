@@ -66,27 +66,46 @@ test.describe('Machine detail', () => {
   });
 });
 
-test.describe('Events feed', () => {
-  test('navigates to events and filters by severity', async ({ page }) => {
+test.describe('Events log (virtualised)', () => {
+  test('virtualises 12k rows and filters by severity, persisting in the URL', async ({ page }) => {
     await signIn(page, 'operator');
     await page.getByRole('link', { name: /^events$/i }).click();
     await expect(page.getByRole('heading', { name: /^events$/i })).toBeVisible();
 
-    const rows = page.locator('table tbody tr');
+    // 12k total, but only a small window of rows is in the DOM.
+    await expect(page.getByText(/12000 events match/i)).toBeVisible();
+    const rows = page.locator('.log__viewport .log__row');
     await expect(rows.first()).toBeVisible();
-    const before = await rows.count();
-    expect(before).toBeGreaterThan(1);
+    expect(await rows.count()).toBeLessThan(60);
 
-    // Filtering to critical narrows the list.
+    // Filter to critical → only critical rows, and the URL remembers it.
     await page.getByLabel(/severity/i).selectOption('critical');
     await expect(page.locator('.sev--critical').first()).toBeVisible();
     await expect(page.locator('.sev--info')).toHaveCount(0);
+    await expect(page).toHaveURL(/severity=critical/);
+
+    // Reload keeps the filter (URL-driven state).
+    await page.reload();
+    await expect(page.getByLabel(/severity/i)).toHaveValue('critical');
+    await expect(page.locator('.sev--info')).toHaveCount(0);
+  });
+
+  test('exports the filtered set to a CSV download', async ({ page }) => {
+    await signIn(page, 'operator');
+    await page.goto('/events?severity=critical');
+    await page.getByRole('heading', { name: /^events$/i }).waitFor();
+    const [download] = await Promise.all([
+      page.waitForEvent('download'),
+      page.getByRole('button', { name: /export csv/i }).click(),
+    ]);
+    expect(download.suggestedFilename()).toBe('events.csv');
   });
 
   test('the events page has no WCAG 2.2 AA violations', async ({ page }) => {
     await signIn(page, 'operator');
     await page.goto('/events');
     await page.getByRole('heading', { name: /^events$/i }).waitFor();
+    await page.locator('.log__viewport .log__row').first().waitFor();
     const results = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
       .analyze();

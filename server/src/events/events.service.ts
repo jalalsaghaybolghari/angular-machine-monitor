@@ -2,17 +2,23 @@ import { Injectable, OnModuleInit } from '@nestjs/common';
 
 import { EventPage, EventSeverity, FleetEvent } from './event';
 
+export type EventSort = 'newest' | 'oldest' | 'severity';
+
 export interface EventQuery {
   offset?: number;
   limit?: number;
   machineTag?: string;
   severity?: EventSeverity;
+  sort?: EventSort;
 }
 
 const LINE_PREFIXES = ['EXT', 'INJ', 'ASM', 'PKG'] as const;
 const PER_LINE = 6;
-const BACKLOG = 260;
-const BACKLOG_SPAN_MS = 8 * 60 * 60 * 1000;
+// A large seeded history so the virtualised log has real volume to prove
+// itself against — 24 rows proves nothing.
+const BACKLOG = 12_000;
+const BACKLOG_SPAN_MS = 3 * 24 * 60 * 60 * 1000;
+const SEVERITY_RANK: Record<EventSeverity, number> = { info: 1, warning: 2, critical: 3 };
 
 /**
  * The fleet's activity log. It holds a seeded backlog so the feed is never
@@ -45,18 +51,29 @@ export class EventsService implements OnModuleInit {
     return event;
   }
 
-  /** Newest-first page of events matching the filter, with the total count. */
+  /** A sorted, filtered page of events with the total count of matches. */
   list(query: EventQuery): EventPage {
     const tag = query.machineTag?.trim().toLowerCase();
     const filtered = this.events
       .filter((e) => (query.severity ? e.severity === query.severity : true))
       .filter((e) => (tag ? e.machineTag.toLowerCase().includes(tag) : true))
-      .sort((a, b) => b.id - a.id);
+      .sort(comparator(query.sort ?? 'newest'));
 
     const offset = Math.max(0, Math.trunc(query.offset ?? 0));
-    const limit = Math.min(200, Math.max(1, Math.trunc(query.limit ?? 50)));
+    // Cap high enough to let the client pull a whole filtered set for CSV export.
+    const limit = Math.min(20_000, Math.max(1, Math.trunc(query.limit ?? 50)));
     return { items: filtered.slice(offset, offset + limit), total: filtered.length };
   }
+}
+
+function comparator(sort: EventSort): (a: FleetEvent, b: FleetEvent) => number {
+  if (sort === 'oldest') {
+    return (a, b) => a.id - b.id;
+  }
+  if (sort === 'severity') {
+    return (a, b) => SEVERITY_RANK[b.severity] - SEVERITY_RANK[a.severity] || b.id - a.id;
+  }
+  return (a, b) => b.id - a.id; // newest
 }
 
 function allTags(): string[] {

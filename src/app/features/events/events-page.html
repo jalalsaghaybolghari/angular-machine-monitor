@@ -6,6 +6,13 @@
         Every state change and acknowledgement across the fleet, newest first.
       </p>
     </div>
+    <button type="button" class="events__export" (click)="exportCsv()" [disabled]="exporting()">
+      @if (exporting()) {
+        <span i18n="@@events.exporting">Exporting…</span>
+      } @else {
+        <span i18n="@@events.export">Export CSV</span>
+      }
+    </button>
   </header>
 
   <form class="filters" [formGroup]="form">
@@ -31,49 +38,63 @@
   </form>
 
   <p class="events__count" role="status" aria-live="polite">
-    <span i18n="@@events.count">Showing {{ items().length }} of {{ total() }} events.</span>
+    <span i18n="@@events.total">{{ dataSource.total() }} events match.</span>
   </p>
 
-  <table class="table">
-    <caption class="mm-visually-hidden" i18n="@@events.table.caption">
-      Fleet events with severity, machine, description and time.
-    </caption>
-    <thead>
-      <tr>
-        <th scope="col" i18n="@@events.col.severity">Severity</th>
-        <th scope="col" i18n="@@events.col.machine">Machine</th>
-        <th scope="col" i18n="@@events.col.event">Event</th>
-        <th scope="col" i18n="@@events.col.when">When</th>
-      </tr>
-    </thead>
-    <tbody>
-      @for (e of items(); track e.id) {
-        <tr>
-          <td>
+  <div
+    class="log"
+    role="table"
+    [attr.aria-rowcount]="dataSource.total() + 1"
+    aria-labelledby="events-heading"
+  >
+    <div class="log__row log__head" role="row" aria-rowindex="1">
+      <span class="log__cell log__cell--sev" role="columnheader" [attr.aria-sort]="ariaSort('severity')">
+        <button type="button" class="log__sort" (click)="setSort('severity')" i18n="@@events.col.severity">
+          Severity
+        </button>
+      </span>
+      <span class="log__cell log__cell--machine" role="columnheader" i18n="@@events.col.machine">
+        Machine
+      </span>
+      <span class="log__cell log__cell--msg" role="columnheader" i18n="@@events.col.event">Event</span>
+      <span class="log__cell log__cell--when" role="columnheader" [attr.aria-sort]="ariaSort('time')">
+        <button type="button" class="log__sort" (click)="setSort('time')" i18n="@@events.col.when">
+          When
+        </button>
+      </span>
+    </div>
+
+    <cdk-virtual-scroll-viewport [itemSize]="rowHeight" class="log__viewport" role="rowgroup">
+      <div
+        *cdkVirtualFor="let e of dataSource; let i = index"
+        class="log__row"
+        role="row"
+        [attr.aria-rowindex]="i + 2"
+        [attr.data-index]="i"
+        [attr.tabindex]="i === activeIndex() ? 0 : -1"
+        (keydown)="onKey($event, i)"
+        (focus)="activeIndex.set(i)"
+      >
+        @if (e) {
+          <span class="log__cell log__cell--sev" role="cell">
             <span class="sev" [class]="'sev--' + e.severity">
               <span class="sev__glyph" aria-hidden="true">{{ severityView(e.severity).glyph }}</span>
               {{ severityView(e.severity).label }}
             </span>
-          </td>
-          <td class="mono"><a [routerLink]="['/machine', e.machineTag]">{{ e.machineTag }}</a></td>
-          <td>{{ e.message }}</td>
-          <td>{{ e.at | relativeTime: now() }}</td>
-        </tr>
-      } @empty {
-        <tr>
-          <td colspan="4" class="table__empty" i18n="@@events.empty">No events match the filter.</td>
-        </tr>
-      }
-    </tbody>
-  </table>
+          </span>
+          <span class="log__cell log__cell--machine mono" role="cell">
+            <a [routerLink]="['/machine', e.machineTag]" tabindex="-1">{{ e.machineTag }}</a>
+          </span>
+          <span class="log__cell log__cell--msg" role="cell">{{ e.message }}</span>
+          <span class="log__cell log__cell--when" role="cell">{{ e.at | relativeTime: now() }}</span>
+        } @else {
+          <span class="log__cell" role="cell">…</span>
+        }
+      </div>
+    </cdk-virtual-scroll-viewport>
 
-  @if (hasMore()) {
-    <button type="button" class="events__more" (click)="loadMore()" [disabled]="loading()">
-      @if (loading()) {
-        <span i18n="@@events.loading">Loading…</span>
-      } @else {
-        <span i18n="@@events.loadMore">Load more</span>
-      }
-    </button>
-  }
+    @if (dataSource.total() === 0) {
+      <p class="log__empty" i18n="@@events.empty">No events match the filter.</p>
+    }
+  </div>
 </section>

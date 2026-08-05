@@ -22,6 +22,7 @@
     "extract-i18n": "ng extract-i18n --output-path src/locale --out-file messages.xlf"
   },
   "dependencies": {
+    "@angular/cdk": "^21.2.0",
     "@angular/common": "^21.2.0",
     "@angular/compiler": "^21.2.0",
     "@angular/core": "^21.2.0",

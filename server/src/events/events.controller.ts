@@ -1,9 +1,10 @@
 import { Controller, Get, Query } from '@nestjs/common';
 
 import { EventPage, EventSeverity } from './event';
-import { EventsService } from './events.service';
+import { EventSort, EventsService } from './events.service';
 
 const SEVERITIES: readonly EventSeverity[] = ['info', 'warning', 'critical'];
+const SORTS: readonly EventSort[] = ['newest', 'oldest', 'severity'];
 
 @Controller('events')
 export class EventsController {
@@ -19,14 +20,20 @@ export class EventsController {
     @Query('limit') limit?: string,
     @Query('machineTag') machineTag?: string,
     @Query('severity') severity?: string,
+    @Query('sort') sort?: string,
   ): EventPage {
     return this.events.list({
       offset: toInt(offset),
       limit: toInt(limit),
       machineTag,
       severity: isSeverity(severity) ? severity : undefined,
+      sort: isSort(sort) ? sort : undefined,
     });
   }
+}
+
+function isSort(value: string | undefined): value is EventSort {
+  return value !== undefined && (SORTS as readonly string[]).includes(value);
 }
 
 function toInt(value: string | undefined): number | undefined {

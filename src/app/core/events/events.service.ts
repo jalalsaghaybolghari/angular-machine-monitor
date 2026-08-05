@@ -4,12 +4,16 @@ import { Observable } from 'rxjs';
 
 import { EventPage, EventSeverity } from './event';
 
-/** Filter + paging for an events fetch. */
+/** How the log is ordered. */
+export type EventSort = 'newest' | 'oldest' | 'severity';
+
+/** Filter + sort + paging for an events fetch. */
 export interface EventQuery {
   offset?: number;
   limit?: number;
   machineTag?: string;
   severity?: EventSeverity | '';
+  sort?: EventSort;
 }
 
 /** The HTTP edge for the activity log. */
@@ -30,6 +34,9 @@ export class EventsService {
     }
     if (query.severity) {
       params = params.set('severity', query.severity);
+    }
+    if (query.sort) {
+      params = params.set('sort', query.sort);
     }
     return this.http.get<EventPage>('/api/events', { params });
   }

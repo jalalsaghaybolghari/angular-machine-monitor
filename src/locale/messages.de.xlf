@@ -330,6 +330,26 @@
         <source>Load more</source>
         <target>Mehr laden</target>
       </trans-unit>
+      <trans-unit id="fleet.staleBanner" datatype="html">
+        <source> Connection lost — showing last known values from <x id="INTERPOLATION" equiv-text="{{ staleSince() | relativeTime: now() }}"/>. </source>
+        <target> Verbindung verloren — letzte bekannte Werte von <x id="INTERPOLATION" equiv-text="{{ staleSince() | relativeTime: now() }}"/>. </target>
+      </trans-unit>
+      <trans-unit id="machine.stale" datatype="html">
+        <source> Connection lost — showing last known values. </source>
+        <target> Verbindung verloren — letzte bekannte Werte werden angezeigt. </target>
+      </trans-unit>
+      <trans-unit id="events.export" datatype="html">
+        <source>Export CSV</source>
+        <target>CSV exportieren</target>
+      </trans-unit>
+      <trans-unit id="events.exporting" datatype="html">
+        <source>Exporting…</source>
+        <target>Wird exportiert…</target>
+      </trans-unit>
+      <trans-unit id="events.total" datatype="html">
+        <source><x id="INTERPOLATION" equiv-text="{{ dataSource.total() }}"/> events match.</source>
+        <target><x id="INTERPOLATION" equiv-text="{{ dataSource.total() }}"/> Ereignisse entsprechen.</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

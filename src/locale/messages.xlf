@@ -121,116 +121,109 @@
           <context context-type="linenumber">6,9</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="events.exporting" datatype="html">
+        <source>Exporting…</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/events/events-page.html</context>
+          <context context-type="linenumber">11,13</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="events.export" datatype="html">
+        <source>Export CSV</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/events/events-page.html</context>
+          <context context-type="linenumber">13,15</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="events.filter.machine" datatype="html">
         <source>Machine</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/events/events-page.html</context>
-          <context context-type="linenumber">13,15</context>
+          <context context-type="linenumber">20,22</context>
         </context-group>
       </trans-unit>
       <trans-unit id="events.filter.machinePlaceholder" datatype="html">
         <source>e.g. EXT-01</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/events/events-page.html</context>
-          <context context-type="linenumber">18,19</context>
+          <context context-type="linenumber">25,26</context>
         </context-group>
       </trans-unit>
       <trans-unit id="events.filter.severity" datatype="html">
         <source>Severity</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/events/events-page.html</context>
-          <context context-type="linenumber">23,24</context>
+          <context context-type="linenumber">30,31</context>
         </context-group>
       </trans-unit>
       <trans-unit id="events.filter.all" datatype="html">
         <source>All</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/events/events-page.html</context>
-          <context context-type="linenumber">25,26</context>
+          <context context-type="linenumber">32,33</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="events.count" datatype="html">
-        <source>Showing <x id="INTERPOLATION" equiv-text="{{ items().length }}"/> of <x id="INTERPOLATION_1" equiv-text="{{ total() }}"/> events.</source>
+      <trans-unit id="events.total" datatype="html">
+        <source><x id="INTERPOLATION" equiv-text="{{ dataSource.total() }}"/> events match.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/events/events-page.html</context>
-          <context context-type="linenumber">34,37</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="events.table.caption" datatype="html">
-        <source> Fleet events with severity, machine, description and time. </source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/events/events-page.html</context>
-          <context context-type="linenumber">39,42</context>
+          <context context-type="linenumber">41,44</context>
         </context-group>
       </trans-unit>
       <trans-unit id="events.col.severity" datatype="html">
-        <source>Severity</source>
+        <source> Severity </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/events/events-page.html</context>
-          <context context-type="linenumber">43,44</context>
+          <context context-type="linenumber">53,55</context>
         </context-group>
       </trans-unit>
       <trans-unit id="events.col.machine" datatype="html">
-        <source>Machine</source>
+        <source> Machine </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/events/events-page.html</context>
-          <context context-type="linenumber">44,45</context>
+          <context context-type="linenumber">57,59</context>
         </context-group>
       </trans-unit>
       <trans-unit id="events.col.event" datatype="html">
         <source>Event</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/events/events-page.html</context>
-          <context context-type="linenumber">45,46</context>
+          <context context-type="linenumber">59,60</context>
         </context-group>
       </trans-unit>
       <trans-unit id="events.col.when" datatype="html">
-        <source>When</source>
+        <source> When </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/events/events-page.html</context>
-          <context context-type="linenumber">46,48</context>
+          <context context-type="linenumber">62,64</context>
         </context-group>
       </trans-unit>
       <trans-unit id="events.empty" datatype="html">
         <source>No events match the filter.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/events/events-page.html</context>
-          <context context-type="linenumber">64,66</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="events.loading" datatype="html">
-        <source>Loading…</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/events/events-page.html</context>
-          <context context-type="linenumber">73,75</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="events.loadMore" datatype="html">
-        <source>Load more</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/events/events-page.html</context>
-          <context context-type="linenumber">75,78</context>
+          <context context-type="linenumber">97,100</context>
         </context-group>
       </trans-unit>
       <trans-unit id="severity.info" datatype="html">
         <source>Info</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/events/events-page.ts</context>
-          <context context-type="linenumber">113</context>
+          <context context-type="linenumber">222</context>
         </context-group>
       </trans-unit>
       <trans-unit id="severity.warning" datatype="html">
         <source>Warning</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/events/events-page.ts</context>
-          <context context-type="linenumber">114</context>
+          <context context-type="linenumber">223</context>
         </context-group>
       </trans-unit>
       <trans-unit id="severity.critical" datatype="html">
         <source>Critical</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/events/events-page.ts</context>
-          <context context-type="linenumber">115</context>
+          <context context-type="linenumber">224</context>
         </context-group>
       </trans-unit>
       <trans-unit id="fleet.heading" datatype="html">
