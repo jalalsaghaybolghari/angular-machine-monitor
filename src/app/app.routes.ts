@@ -20,6 +20,13 @@ export const routes: Routes = [
     title: 'Fleet overview — Machine Monitor',
   },
   {
+    path: 'machine/:tag',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('@features/machine/machine-detail-page').then((m) => m.MachineDetailPage),
+    title: 'Machine — Machine Monitor',
+  },
+  {
     path: '**',
     redirectTo: '',
   },

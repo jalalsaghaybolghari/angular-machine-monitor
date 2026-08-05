@@ -1,0 +1,56 @@
+<section class="detail" aria-labelledby="detail-heading">
+  <a class="detail__back" routerLink="/" i18n="@@machine.back">← Back to fleet</a>
+
+  @if (machine(); as m) {
+    <header class="detail__header">
+      <div>
+        <h1 id="detail-heading">{{ m.name }}</h1>
+        <p class="detail__tag mono">{{ m.tag }}</p>
+      </div>
+      <mm-status-badge [status]="m.status" />
+    </header>
+
+    <dl class="detail__grid">
+      <div class="detail__cell">
+        <dt i18n="@@machine.line">Line</dt>
+        <dd>{{ m.line }}</dd>
+      </div>
+      <div class="detail__cell">
+        <dt i18n="@@machine.temp">Temperature</dt>
+        <dd>{{ m.temperatureC }} °C</dd>
+      </div>
+      <div class="detail__cell">
+        <dt i18n="@@machine.error">Error rate</dt>
+        <dd>{{ m.errorRate }} ‰</dd>
+      </div>
+      <div class="detail__cell">
+        <dt i18n="@@machine.updated">Last update</dt>
+        <dd>{{ m.updatedAt | relativeTime: now() }}</dd>
+      </div>
+      @if (m.acknowledgedBy) {
+        <div class="detail__cell">
+          <dt i18n="@@machine.acknowledgedBy">Acknowledged by</dt>
+          <dd>{{ m.acknowledgedBy }}</dd>
+        </div>
+      }
+    </dl>
+
+    @if (m.status === 'fault' && !m.acknowledgedBy) {
+      <button
+        *mmHasRole="'supervisor'"
+        type="button"
+        class="detail__ack"
+        [attr.aria-busy]="acknowledging().has(m.tag)"
+        [disabled]="acknowledging().has(m.tag)"
+        (click)="acknowledge(m.tag)"
+        i18n="@@fleet.ack.button"
+      >
+        Acknowledge
+      </button>
+    }
+  } @else if (loading()) {
+    <p i18n="@@machine.loading">Loading machine…</p>
+  } @else {
+    <p role="alert" i18n="@@machine.notFound">No machine with tag “{{ tag() }}”.</p>
+  }
+</section>

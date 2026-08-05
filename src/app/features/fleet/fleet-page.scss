@@ -132,6 +132,15 @@ tbody tr:last-child td {
 
 .mono {
   font-family: var(--mm-font-mono);
+
+  a {
+    color: var(--mm-accent);
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
 }
 
 .table__empty {

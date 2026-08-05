@@ -7,6 +7,8 @@ import {
   signal,
 } from '@angular/core';
 
+import { RouterLink } from '@angular/router';
+
 import { MACHINE_STATUSES, MachineStatus } from '@core/models/machine';
 import { FleetStore } from '@core/state/fleet-store';
 import { RelativeTimePipe } from '@shared/pipes/relative-time-pipe';
@@ -25,7 +27,7 @@ import { StatusBadge } from '@shared/status-badge/status-badge';
 @Component({
   selector: 'mm-fleet-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [StatusBadge, RelativeTimePipe, HasRoleDirective],
+  imports: [RouterLink, StatusBadge, RelativeTimePipe, HasRoleDirective],
   templateUrl: './fleet-page.html',
   styleUrl: './fleet-page.scss',
 })

@@ -48,6 +48,21 @@ test.describe('Fleet dashboard', () => {
   });
 });
 
+test.describe('Machine detail', () => {
+  test('a fleet row links through to the machine detail page', async ({ page }) => {
+    await signIn(page, 'operator');
+    const firstTag = page.locator('table tbody tr td.mono a').first();
+    const tag = (await firstTag.textContent())?.trim() ?? '';
+    await firstTag.click();
+    await expect(page).toHaveURL(new RegExp(`/machine/${tag}$`));
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await expect(page.getByText(tag).first()).toBeVisible();
+    // Back link returns to the fleet.
+    await page.getByRole('link', { name: /back to fleet/i }).click();
+    await expect(page.getByRole('heading', { name: /fleet overview/i })).toBeVisible();
+  });
+});
+
 test.describe('Acknowledge (role gate)', () => {
   test('an operator sees no acknowledge control', async ({ page }) => {
     await signIn(page, 'operator');

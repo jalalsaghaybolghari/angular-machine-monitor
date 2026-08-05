@@ -76,7 +76,9 @@
         <tbody>
           @for (m of machines(); track m.tag) {
             <tr>
-              <td class="mono">{{ m.tag }}</td>
+              <td class="mono">
+                <a [routerLink]="['/machine', m.tag]">{{ m.tag }}</a>
+              </td>
               <td>{{ m.name }}</td>
               <td>{{ m.line }}</td>
               <td><mm-status-badge [status]="m.status" /></td>

@@ -174,6 +174,38 @@
         <source>Reconnecting…</source>
         <target>Verbindung wird wiederhergestellt…</target>
       </trans-unit>
+      <trans-unit id="machine.back" datatype="html">
+        <source>← Back to fleet</source>
+        <target>← Zurück zur Flotte</target>
+      </trans-unit>
+      <trans-unit id="machine.line" datatype="html">
+        <source>Line</source>
+        <target>Linie</target>
+      </trans-unit>
+      <trans-unit id="machine.temp" datatype="html">
+        <source>Temperature</source>
+        <target>Temperatur</target>
+      </trans-unit>
+      <trans-unit id="machine.error" datatype="html">
+        <source>Error rate</source>
+        <target>Fehlerrate</target>
+      </trans-unit>
+      <trans-unit id="machine.updated" datatype="html">
+        <source>Last update</source>
+        <target>Letzte Aktualisierung</target>
+      </trans-unit>
+      <trans-unit id="machine.acknowledgedBy" datatype="html">
+        <source>Acknowledged by</source>
+        <target>Bestätigt von</target>
+      </trans-unit>
+      <trans-unit id="machine.loading" datatype="html">
+        <source>Loading machine…</source>
+        <target>Maschine wird geladen…</target>
+      </trans-unit>
+      <trans-unit id="machine.notFound" datatype="html">
+        <source>No machine with tag “<x id="INTERPOLATION" equiv-text="{{ tag() }}"/>”.</source>
+        <target>Keine Maschine mit Kennung „<x id="INTERPOLATION" equiv-text="{{ tag() }}"/>“.</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>
