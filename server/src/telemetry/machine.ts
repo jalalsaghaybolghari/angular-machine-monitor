@@ -14,3 +14,14 @@ export interface Machine {
   /** ISO-8601 time of acknowledgement, or null. */
   acknowledgedAt: string | null;
 }
+
+/** One downsampled reading in a machine's history trail. */
+export interface HistoryPoint {
+  /** ISO-8601 timestamp of the sample. */
+  t: string;
+  temperatureC: number;
+  errorRate: number;
+}
+
+/** Drive temperature above which a machine is considered in fault (°C). */
+export const FAULT_TEMPERATURE_C = 95;

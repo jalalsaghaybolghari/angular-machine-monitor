@@ -241,7 +241,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/machine/machine-detail-page.html</context>
-          <context context-type="linenumber">48,51</context>
+          <context context-type="linenumber">48,52</context>
         </context-group>
       </trans-unit>
       <trans-unit id="fleet.loadingRow" datatype="html">
@@ -344,18 +344,88 @@
           <context context-type="linenumber">32,33</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="machine.trendHeading" datatype="html">
+        <source>Temperature trend (8 h)</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/machine/machine-detail-page.html</context>
+          <context context-type="linenumber">54,56</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="machine.resetZoom" datatype="html">
+        <source> Reset zoom </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/machine/machine-detail-page.html</context>
+          <context context-type="linenumber">57,59</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="machine.loading" datatype="html">
         <source>Loading machine…</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/machine/machine-detail-page.html</context>
-          <context context-type="linenumber">52,54</context>
+          <context context-type="linenumber">69,71</context>
         </context-group>
       </trans-unit>
       <trans-unit id="machine.notFound" datatype="html">
         <source>No machine with tag “<x id="INTERPOLATION" equiv-text="{{ tag() }}"/>”.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/machine/machine-detail-page.html</context>
-          <context context-type="linenumber">54,56</context>
+          <context context-type="linenumber">71,73</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="chart.caption" datatype="html">
+        <source>Drive temperature over time. Drag to zoom.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/charts/trend-chart.html</context>
+          <context context-type="linenumber">70,71</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="chart.thresholdLegend" datatype="html">
+        <source>Fault threshold <x id="INTERPOLATION" equiv-text="{{ threshold() }}"/> °C</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/charts/trend-chart.html</context>
+          <context context-type="linenumber">74,75</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="chart.tableCaption" datatype="html">
+        <source>Temperature and error rate over time.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/charts/trend-chart.html</context>
+          <context context-type="linenumber">80,82</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="chart.col.time" datatype="html">
+        <source>Time</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/charts/trend-chart.html</context>
+          <context context-type="linenumber">83,84</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="chart.col.temp" datatype="html">
+        <source>Temp (°C)</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/charts/trend-chart.html</context>
+          <context context-type="linenumber">84,85</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="chart.col.error" datatype="html">
+        <source>Errors ‰</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/charts/trend-chart.html</context>
+          <context context-type="linenumber">85,87</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="chart.empty" datatype="html">
+        <source>Not enough data to chart yet.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/charts/trend-chart.html</context>
+          <context context-type="linenumber">99,102</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="chart.summary" datatype="html">
+        <source>Temperature trend, latest <x id="latest" equiv-text="g.latest"/> °C, low <x id="min" equiv-text="g.min"/> °C, high <x id="max" equiv-text="g.max"/> °C.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/charts/trend-chart.ts</context>
+          <context context-type="linenumber">120</context>
         </context-group>
       </trans-unit>
       <trans-unit id="relativeTime.seconds" datatype="html">

@@ -36,6 +36,17 @@ export interface Machine {
   readonly acknowledgedAt: string | null;
 }
 
+/** One downsampled reading in a machine's history trail. */
+export interface HistoryPoint {
+  /** ISO-8601 timestamp of the sample. */
+  readonly t: string;
+  readonly temperatureC: number;
+  readonly errorRate: number;
+}
+
+/** Drive temperature above which a machine is considered in fault (°C). */
+export const FAULT_TEMPERATURE_C = 95;
+
 /** Count of machines in each status — drives the fleet ribbon. */
 export type FleetSummary = Record<MachineStatus, number>;
 

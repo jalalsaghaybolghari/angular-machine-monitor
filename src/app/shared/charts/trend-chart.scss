@@ -1,0 +1,86 @@
+:host {
+  display: block;
+}
+
+.chart {
+  margin: 0;
+}
+
+.chart__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--mm-surface);
+  border: 1px solid var(--mm-border);
+  border-radius: var(--mm-radius);
+  touch-action: none; // let the brush own drag gestures
+}
+
+.chart__frame {
+  fill: none;
+  stroke: var(--mm-border);
+}
+
+.chart__axis {
+  fill: var(--mm-text-muted);
+  font-size: 12px;
+  font-family: var(--mm-font-mono);
+}
+
+.chart__threshold {
+  stroke: var(--mm-status-fault);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+
+.chart__line {
+  stroke: var(--mm-accent);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.chart__brush {
+  fill: transparent;
+  cursor: crosshair;
+}
+
+.chart__selection {
+  fill: var(--mm-accent);
+  fill-opacity: 0.18;
+  stroke: var(--mm-accent);
+  stroke-width: 1;
+  pointer-events: none;
+}
+
+.chart__caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mm-space-2);
+  margin-top: var(--mm-space-2);
+  font-size: 0.8125rem;
+  color: var(--mm-text-muted);
+}
+
+.chart__legend {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mm-space-2);
+}
+
+.chart__legend-swatch {
+  width: 1.25rem;
+  height: 0;
+  border-top: 2px dashed var(--mm-status-fault);
+}
+
+.chart__empty {
+  padding: var(--mm-space-6);
+  text-align: center;
+  color: var(--mm-text-muted);
+  background: var(--mm-surface);
+  border: 1px solid var(--mm-border);
+  border-radius: var(--mm-radius);
+}

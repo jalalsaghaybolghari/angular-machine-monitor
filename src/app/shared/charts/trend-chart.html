@@ -1,0 +1,101 @@
+<figure class="chart">
+  @if (geo(); as g) {
+    <svg #svg [attr.viewBox]="viewBox" class="chart__svg" role="img" [attr.aria-label]="summary()">
+      <rect
+        class="chart__frame"
+        [attr.x]="plot.x"
+        [attr.y]="plot.y"
+        [attr.width]="plot.w"
+        [attr.height]="plot.h"
+      />
+
+      <text class="chart__axis" [attr.x]="plot.x - 6" [attr.y]="plot.y + 4" text-anchor="end">
+        {{ g.yTop }}
+      </text>
+      <text
+        class="chart__axis"
+        [attr.x]="plot.x - 6"
+        [attr.y]="plot.y + plot.h"
+        text-anchor="end"
+      >
+        {{ g.yBottom }}
+      </text>
+      <text class="chart__axis" [attr.x]="plot.x" [attr.y]="plot.y + plot.h + 18">
+        {{ g.startClock }}
+      </text>
+      <text
+        class="chart__axis"
+        [attr.x]="plot.x + plot.w"
+        [attr.y]="plot.y + plot.h + 18"
+        text-anchor="end"
+      >
+        {{ g.endClock }}
+      </text>
+
+      @if (g.thresholdY !== null) {
+        <line
+          class="chart__threshold"
+          [attr.x1]="plot.x"
+          [attr.x2]="plot.x + plot.w"
+          [attr.y1]="g.thresholdY"
+          [attr.y2]="g.thresholdY"
+        />
+      }
+
+      <path class="chart__line" [attr.d]="g.linePath" fill="none" />
+
+      <rect
+        class="chart__brush"
+        [attr.x]="plot.x"
+        [attr.y]="plot.y"
+        [attr.width]="plot.w"
+        [attr.height]="plot.h"
+        (pointerdown)="onPointerDown($event)"
+        (pointermove)="onPointerMove($event)"
+        (pointerup)="onPointerUp()"
+        (pointerleave)="onPointerUp()"
+      />
+      @if (selection(); as s) {
+        <rect
+          class="chart__selection"
+          [attr.x]="s.x"
+          [attr.y]="plot.y"
+          [attr.width]="s.width"
+          [attr.height]="plot.h"
+        />
+      }
+    </svg>
+
+    <figcaption class="chart__caption">
+      <span i18n="@@chart.caption">Drive temperature over time. Drag to zoom.</span>
+      @if (threshold() !== null) {
+        <span class="chart__legend">
+          <span class="chart__legend-swatch" aria-hidden="true"></span>
+          <span i18n="@@chart.thresholdLegend">Fault threshold {{ threshold() }} °C</span>
+        </span>
+      }
+    </figcaption>
+
+    <table class="mm-visually-hidden">
+      <caption i18n="@@chart.tableCaption">Temperature and error rate over time.</caption>
+      <thead>
+        <tr>
+          <th scope="col" i18n="@@chart.col.time">Time</th>
+          <th scope="col" i18n="@@chart.col.temp">Temp (°C)</th>
+          <th scope="col" i18n="@@chart.col.error">Errors ‰</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (p of points(); track p.t) {
+          <tr>
+            <td>{{ clockOf(p.t) }}</td>
+            <td>{{ p.temperatureC }}</td>
+            <td>{{ p.errorRate }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  } @else {
+    <p class="chart__empty" i18n="@@chart.empty">Not enough data to chart yet.</p>
+  }
+</figure>

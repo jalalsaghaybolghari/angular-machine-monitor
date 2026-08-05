@@ -1,7 +1,7 @@
 import { Injectable, NotFoundException, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
 import { Observable, Subject, concat, of } from 'rxjs';
 
-import { Machine, MachineStatus } from './machine';
+import { HistoryPoint, Machine, MachineStatus } from './machine';
 
 interface LineSeed {
   readonly prefix: string;
@@ -74,6 +74,39 @@ export class TelemetryService implements OnModuleInit, OnModuleDestroy {
     machine.acknowledgedAt = new Date().toISOString();
     this.updates.next(this.list());
     return { ...machine };
+  }
+
+  /**
+   * A downsampled temperature/error-rate trail for one machine over
+   * `[fromMs, toMs]` at `points` resolution.
+   *
+   * The trail is a pure function of the tag and the timestamp, anchored on the
+   * machine's current readings. That determinism is deliberate: zooming (a
+   * refetch of a narrower window at the same point count) must reveal more
+   * detail of the *same* curve, not a freshly randomised one.
+   */
+  history(tag: string, fromMs: number, toMs: number, points: number): HistoryPoint[] {
+    const machine = this.machines.find((m) => m.tag === tag);
+    if (!machine) {
+      throw new NotFoundException(`Unknown machine: ${tag}`);
+    }
+    const phase = hashString(tag);
+    const span = Math.max(1, toMs - fromMs);
+    const out: HistoryPoint[] = [];
+    for (let i = 0; i < points; i += 1) {
+      const frac = points === 1 ? 1 : i / (points - 1);
+      const tMs = fromMs + span * frac;
+      const temperatureC = round1(
+        clamp(
+          machine.temperatureC + wave(tMs, phase, 8, 1_800_000) + wave(tMs, phase * 1.7, 3, 400_000),
+          20,
+          110,
+        ),
+      );
+      const errorRate = round1(clamp(machine.errorRate + wave(tMs, phase * 2.3, 1.5, 1_200_000), 0, 15));
+      out.push({ t: new Date(tMs).toISOString(), temperatureC, errorRate });
+    }
+    return out;
   }
 
   /** Nudge every machine one step: a little thermal drift, rare status flips. */
@@ -167,4 +200,18 @@ function clamp(value: number, min: number, max: number): number {
 
 function round1(value: number): number {
   return Math.round(value * 10) / 10;
+}
+
+/** Small stable integer from a string, to seed a machine's history phase. */
+function hashString(value: string): number {
+  let hash = 0;
+  for (let i = 0; i < value.length; i += 1) {
+    hash = (hash * 31 + value.charCodeAt(i)) % 100_000;
+  }
+  return hash;
+}
+
+/** Deterministic zero-mean oscillation, so history is reproducible per (tag, t). */
+function wave(tMs: number, phase: number, amplitude: number, periodMs: number): number {
+  return amplitude * Math.sin(tMs / periodMs + phase);
 }

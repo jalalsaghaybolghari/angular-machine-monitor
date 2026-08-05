@@ -5,7 +5,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { Observable, of } from 'rxjs';
 
-import { Machine } from '@core/models/machine';
+import { HistoryPoint, Machine } from '@core/models/machine';
 import { FleetStore } from '@core/state/fleet-store';
 import { TelemetryService } from '@core/telemetry/telemetry.service';
 import { StreamStatus, TelemetryStream } from '@core/telemetry/telemetry-stream';
@@ -25,12 +25,21 @@ const sample: Machine[] = [
   },
 ];
 
+const history: HistoryPoint[] = [
+  { t: '2026-08-05T06:00:00.000Z', temperatureC: 60, errorRate: 1 },
+  { t: '2026-08-05T07:00:00.000Z', temperatureC: 72, errorRate: 2 },
+  { t: '2026-08-05T08:00:00.000Z', temperatureC: 65, errorRate: 1 },
+];
+
 class FakeTelemetry {
   fetchMachines(): Observable<Machine[]> {
     return of(sample);
   }
   acknowledge(): Observable<Machine> {
     return of(sample[0]);
+  }
+  fetchHistory(): Observable<HistoryPoint[]> {
+    return of(history);
   }
 }
 

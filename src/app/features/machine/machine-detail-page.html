@@ -48,6 +48,23 @@
         Acknowledge
       </button>
     }
+
+    <section class="detail__trend" aria-labelledby="trend-heading">
+      <div class="detail__trend-head">
+        <h2 id="trend-heading" i18n="@@machine.trendHeading">Temperature trend (8 h)</h2>
+        @if (zoomed()) {
+          <button type="button" class="detail__reset" (click)="resetZoom()" i18n="@@machine.resetZoom">
+            Reset zoom
+          </button>
+        }
+      </div>
+      <mm-trend-chart
+        [points]="history()"
+        [threshold]="faultThreshold"
+        [label]="m.name"
+        (rangeSelected)="onZoom($event)"
+      />
+    </section>
   } @else if (loading()) {
     <p i18n="@@machine.loading">Loading machine…</p>
   } @else {

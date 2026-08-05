@@ -1,10 +1,22 @@
-import { Controller, Get, MessageEvent, Param, Post, Req, Sse, UseGuards } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  MessageEvent,
+  Param,
+  Post,
+  Query,
+  Req,
+  Sse,
+  UseGuards,
+} from '@nestjs/common';
 import { Observable, map } from 'rxjs';
 
 import { AuthedRequest, RolesGuard } from '../auth/roles.guard';
 import { Roles } from '../auth/roles.decorator';
-import { Machine } from './machine';
+import { HistoryPoint, Machine } from './machine';
 import { TelemetryService } from './telemetry.service';
+
+const EIGHT_HOURS_MS = 8 * 60 * 60 * 1000;
 
 @Controller()
 export class TelemetryController {
@@ -28,6 +40,24 @@ export class TelemetryController {
   }
 
   /**
+   * GET /api/machines/:tag/history — downsampled temperature/error trail.
+   * Defaults to the last 8 hours at 240 points; `from`/`to` (epoch ms) and
+   * `points` let the client refetch a narrower window at higher resolution.
+   */
+  @Get('machines/:tag/history')
+  history(
+    @Param('tag') tag: string,
+    @Query('from') from?: string,
+    @Query('to') to?: string,
+    @Query('points') points?: string,
+  ): HistoryPoint[] {
+    const toMs = numberOr(to, Date.now());
+    const fromMs = numberOr(from, toMs - EIGHT_HOURS_MS);
+    const count = Math.min(1000, Math.max(2, Math.trunc(numberOr(points, 240))));
+    return this.telemetry.history(tag, Math.min(fromMs, toMs), Math.max(fromMs, toMs), count);
+  }
+
+  /**
    * POST /api/machines/:tag/acknowledge — supervisor acknowledges a fault.
    * The guard is the real check; the client's `*mmHasRole` only hides the button.
    */
@@ -38,4 +68,10 @@ export class TelemetryController {
     const username = req.user?.username ?? 'unknown';
     return this.telemetry.acknowledge(tag, username);
   }
+}
+
+/** Parse a query value to a finite number, falling back when absent/invalid. */
+function numberOr(value: string | undefined, fallback: number): number {
+  const parsed = Number(value);
+  return value !== undefined && Number.isFinite(parsed) ? parsed : fallback;
 }

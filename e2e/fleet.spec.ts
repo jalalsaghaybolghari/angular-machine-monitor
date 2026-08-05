@@ -34,7 +34,8 @@ test.describe('Sign in', () => {
 test.describe('Fleet dashboard', () => {
   test('loads and populates the fleet table after sign-in', async ({ page }) => {
     await signIn(page, 'operator');
-    const rows = page.locator('table tbody tr');
+    // Wait for real data rows (tag links), not the transient empty-state row.
+    const rows = page.locator('table tbody tr td.mono a');
     await expect(rows.first()).toBeVisible();
     expect(await rows.count()).toBeGreaterThan(1);
   });
@@ -57,6 +58,8 @@ test.describe('Machine detail', () => {
     await expect(page).toHaveURL(new RegExp(`/machine/${tag}$`));
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await expect(page.getByText(tag).first()).toBeVisible();
+    // The trend chart renders its SVG.
+    await expect(page.locator('svg[role="img"] path.chart__line')).toBeVisible();
     // Back link returns to the fleet.
     await page.getByRole('link', { name: /back to fleet/i }).click();
     await expect(page.getByRole('heading', { name: /fleet overview/i })).toBeVisible();

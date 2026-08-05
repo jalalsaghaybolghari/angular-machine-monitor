@@ -206,6 +206,46 @@
         <source>No machine with tag “<x id="INTERPOLATION" equiv-text="{{ tag() }}"/>”.</source>
         <target>Keine Maschine mit Kennung „<x id="INTERPOLATION" equiv-text="{{ tag() }}"/>“.</target>
       </trans-unit>
+      <trans-unit id="machine.trendHeading" datatype="html">
+        <source>Temperature trend (8 h)</source>
+        <target>Temperaturverlauf (8 Std.)</target>
+      </trans-unit>
+      <trans-unit id="machine.resetZoom" datatype="html">
+        <source> Reset zoom </source>
+        <target> Zoom zurücksetzen </target>
+      </trans-unit>
+      <trans-unit id="chart.caption" datatype="html">
+        <source>Drive temperature over time. Drag to zoom.</source>
+        <target>Antriebstemperatur über Zeit. Zum Zoomen ziehen.</target>
+      </trans-unit>
+      <trans-unit id="chart.thresholdLegend" datatype="html">
+        <source>Fault threshold <x id="INTERPOLATION" equiv-text="{{ threshold() }}"/> °C</source>
+        <target>Störschwelle <x id="INTERPOLATION" equiv-text="{{ threshold() }}"/> °C</target>
+      </trans-unit>
+      <trans-unit id="chart.tableCaption" datatype="html">
+        <source>Temperature and error rate over time.</source>
+        <target>Temperatur und Fehlerrate über Zeit.</target>
+      </trans-unit>
+      <trans-unit id="chart.col.time" datatype="html">
+        <source>Time</source>
+        <target>Zeit</target>
+      </trans-unit>
+      <trans-unit id="chart.col.temp" datatype="html">
+        <source>Temp (°C)</source>
+        <target>Temp (°C)</target>
+      </trans-unit>
+      <trans-unit id="chart.col.error" datatype="html">
+        <source>Errors ‰</source>
+        <target>Fehler ‰</target>
+      </trans-unit>
+      <trans-unit id="chart.empty" datatype="html">
+        <source>Not enough data to chart yet.</source>
+        <target>Noch nicht genügend Daten für ein Diagramm.</target>
+      </trans-unit>
+      <trans-unit id="chart.summary" datatype="html">
+        <source>Temperature trend, latest <x id="latest" equiv-text="g.latest"/> °C, low <x id="min" equiv-text="g.min"/> °C, high <x id="max" equiv-text="g.max"/> °C.</source>
+        <target>Temperaturverlauf, aktuell <x id="latest" equiv-text="g.latest"/> °C, tief <x id="min" equiv-text="g.min"/> °C, hoch <x id="max" equiv-text="g.max"/> °C.</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>
