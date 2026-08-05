@@ -1,6 +1,8 @@
 import { Injectable, NotFoundException, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
 import { Observable, Subject, concat, of } from 'rxjs';
 
+import { EventSeverity } from '../events/event';
+import { EventsService } from '../events/events.service';
 import { HistoryPoint, Machine, MachineStatus } from './machine';
 
 interface LineSeed {
@@ -33,6 +35,8 @@ export class TelemetryService implements OnModuleInit, OnModuleDestroy {
   private timer?: ReturnType<typeof setInterval>;
   /** Fan-out of fleet snapshots to every open SSE client. */
   private readonly updates = new Subject<Machine[]>();
+
+  constructor(private readonly events: EventsService) {}
 
   onModuleInit(): void {
     this.machines = seedFleet();
@@ -72,6 +76,7 @@ export class TelemetryService implements OnModuleInit, OnModuleDestroy {
     machine.status = 'maintenance';
     machine.acknowledgedBy = username;
     machine.acknowledgedAt = new Date().toISOString();
+    this.events.record(tag, 'info', `${tag} acknowledged by ${username}`);
     this.updates.next(this.list());
     return { ...machine };
   }
@@ -113,11 +118,15 @@ export class TelemetryService implements OnModuleInit, OnModuleDestroy {
   private advance(): void {
     this.tick += 1;
     const stamp = new Date().toISOString();
+    const transitions: Array<{ tag: string; from: MachineStatus; to: MachineStatus }> = [];
     this.machines = this.machines.map((m, index) => {
       const drift = wobble(this.tick + index);
       const temperatureC = round1(clamp(m.temperatureC + drift, 20, 110));
       const status = nextStatus(m.status, temperatureC);
       const errorRate = round1(errorRateFor(status, m.errorRate, this.tick + index));
+      if (status !== m.status) {
+        transitions.push({ tag: m.tag, from: m.status, to: status });
+      }
       // A fault that has cleared drops its acknowledgement; a live fault keeps it.
       const acknowledged = status === 'fault' || status === 'maintenance';
       return {
@@ -130,6 +139,10 @@ export class TelemetryService implements OnModuleInit, OnModuleDestroy {
         acknowledgedAt: acknowledged ? m.acknowledgedAt : null,
       };
     });
+    for (const t of transitions) {
+      const view = statusEvent(t.to);
+      this.events.record(t.tag, view.severity, `${t.tag} ${view.verb}`);
+    }
     this.updates.next(this.list());
   }
 }
@@ -200,6 +213,20 @@ function clamp(value: number, min: number, max: number): number {
 
 function round1(value: number): number {
   return Math.round(value * 10) / 10;
+}
+
+/** Map a machine's new status to an event severity and verb. */
+function statusEvent(to: MachineStatus): { severity: EventSeverity; verb: string } {
+  switch (to) {
+    case 'fault':
+      return { severity: 'critical', verb: 'entered fault' };
+    case 'maintenance':
+      return { severity: 'warning', verb: 'moved to maintenance' };
+    case 'idle':
+      return { severity: 'info', verb: 'reported idle' };
+    case 'running':
+      return { severity: 'info', verb: 'returned to running' };
+  }
 }
 
 /** Small stable integer from a string, to seed a machine's history phase. */

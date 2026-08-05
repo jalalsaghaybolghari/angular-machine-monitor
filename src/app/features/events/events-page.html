@@ -1,0 +1,79 @@
+<section class="events" aria-labelledby="events-heading">
+  <header class="events__header">
+    <div>
+      <h1 id="events-heading" i18n="@@events.heading">Events</h1>
+      <p class="events__subtitle" i18n="@@events.subtitle">
+        Every state change and acknowledgement across the fleet, newest first.
+      </p>
+    </div>
+  </header>
+
+  <form class="filters" [formGroup]="form">
+    <div class="field">
+      <label for="machineTag" i18n="@@events.filter.machine">Machine</label>
+      <input
+        id="machineTag"
+        type="search"
+        formControlName="machineTag"
+        placeholder="e.g. EXT-01"
+        i18n-placeholder="@@events.filter.machinePlaceholder"
+      />
+    </div>
+    <div class="field">
+      <label for="severity" i18n="@@events.filter.severity">Severity</label>
+      <select id="severity" formControlName="severity">
+        <option value="" i18n="@@events.filter.all">All</option>
+        @for (s of severities; track s) {
+          <option [value]="s">{{ severityView(s).label }}</option>
+        }
+      </select>
+    </div>
+  </form>
+
+  <p class="events__count" role="status" aria-live="polite">
+    <span i18n="@@events.count">Showing {{ items().length }} of {{ total() }} events.</span>
+  </p>
+
+  <table class="table">
+    <caption class="mm-visually-hidden" i18n="@@events.table.caption">
+      Fleet events with severity, machine, description and time.
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col" i18n="@@events.col.severity">Severity</th>
+        <th scope="col" i18n="@@events.col.machine">Machine</th>
+        <th scope="col" i18n="@@events.col.event">Event</th>
+        <th scope="col" i18n="@@events.col.when">When</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (e of items(); track e.id) {
+        <tr>
+          <td>
+            <span class="sev" [class]="'sev--' + e.severity">
+              <span class="sev__glyph" aria-hidden="true">{{ severityView(e.severity).glyph }}</span>
+              {{ severityView(e.severity).label }}
+            </span>
+          </td>
+          <td class="mono"><a [routerLink]="['/machine', e.machineTag]">{{ e.machineTag }}</a></td>
+          <td>{{ e.message }}</td>
+          <td>{{ e.at | relativeTime: now() }}</td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="4" class="table__empty" i18n="@@events.empty">No events match the filter.</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  @if (hasMore()) {
+    <button type="button" class="events__more" (click)="loadMore()" [disabled]="loading()">
+      @if (loading()) {
+        <span i18n="@@events.loading">Loading…</span>
+      } @else {
+        <span i18n="@@events.loadMore">Load more</span>
+      }
+    </button>
+  }
+</section>

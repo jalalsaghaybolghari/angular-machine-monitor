@@ -6,6 +6,15 @@
     <span class="masthead__title" i18n="@@app.title">Machine Monitor</span>
   </div>
 
+  @if (user()) {
+    <nav class="masthead__nav" aria-label="Primary" i18n-aria-label="@@app.navLabel">
+      <a routerLink="/" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }" i18n="@@app.nav.fleet">
+        Fleet
+      </a>
+      <a routerLink="/events" routerLinkActive="is-active" i18n="@@app.nav.events">Events</a>
+    </nav>
+  }
+
   @if (user(); as u) {
     <div class="masthead__user">
       <span class="masthead__who">

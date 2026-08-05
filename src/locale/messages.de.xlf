@@ -246,6 +246,90 @@
         <source>Temperature trend, latest <x id="latest" equiv-text="g.latest"/> °C, low <x id="min" equiv-text="g.min"/> °C, high <x id="max" equiv-text="g.max"/> °C.</source>
         <target>Temperaturverlauf, aktuell <x id="latest" equiv-text="g.latest"/> °C, tief <x id="min" equiv-text="g.min"/> °C, hoch <x id="max" equiv-text="g.max"/> °C.</target>
       </trans-unit>
+      <trans-unit id="app.navLabel" datatype="html">
+        <source>Primary</source>
+        <target>Hauptnavigation</target>
+      </trans-unit>
+      <trans-unit id="app.nav.fleet" datatype="html">
+        <source> Fleet </source>
+        <target> Flotte </target>
+      </trans-unit>
+      <trans-unit id="app.nav.events" datatype="html">
+        <source>Events</source>
+        <target>Ereignisse</target>
+      </trans-unit>
+      <trans-unit id="severity.info" datatype="html">
+        <source>Info</source>
+        <target>Info</target>
+      </trans-unit>
+      <trans-unit id="severity.warning" datatype="html">
+        <source>Warning</source>
+        <target>Warnung</target>
+      </trans-unit>
+      <trans-unit id="severity.critical" datatype="html">
+        <source>Critical</source>
+        <target>Kritisch</target>
+      </trans-unit>
+      <trans-unit id="events.heading" datatype="html">
+        <source>Events</source>
+        <target>Ereignisse</target>
+      </trans-unit>
+      <trans-unit id="events.subtitle" datatype="html">
+        <source> Every state change and acknowledgement across the fleet, newest first. </source>
+        <target> Jede Zustandsänderung und Bestätigung der Flotte, neueste zuerst. </target>
+      </trans-unit>
+      <trans-unit id="events.filter.machine" datatype="html">
+        <source>Machine</source>
+        <target>Maschine</target>
+      </trans-unit>
+      <trans-unit id="events.filter.machinePlaceholder" datatype="html">
+        <source>e.g. EXT-01</source>
+        <target>z. B. EXT-01</target>
+      </trans-unit>
+      <trans-unit id="events.filter.severity" datatype="html">
+        <source>Severity</source>
+        <target>Schweregrad</target>
+      </trans-unit>
+      <trans-unit id="events.filter.all" datatype="html">
+        <source>All</source>
+        <target>Alle</target>
+      </trans-unit>
+      <trans-unit id="events.count" datatype="html">
+        <source>Showing <x id="INTERPOLATION" equiv-text="{{ items().length }}"/> of <x id="INTERPOLATION_1" equiv-text="{{ total() }}"/> events.</source>
+        <target><x id="INTERPOLATION" equiv-text="{{ items().length }}"/> von <x id="INTERPOLATION_1" equiv-text="{{ total() }}"/> Ereignissen werden angezeigt.</target>
+      </trans-unit>
+      <trans-unit id="events.table.caption" datatype="html">
+        <source> Fleet events with severity, machine, description and time. </source>
+        <target> Flottenereignisse mit Schweregrad, Maschine, Beschreibung und Zeit. </target>
+      </trans-unit>
+      <trans-unit id="events.col.severity" datatype="html">
+        <source>Severity</source>
+        <target>Schweregrad</target>
+      </trans-unit>
+      <trans-unit id="events.col.machine" datatype="html">
+        <source>Machine</source>
+        <target>Maschine</target>
+      </trans-unit>
+      <trans-unit id="events.col.event" datatype="html">
+        <source>Event</source>
+        <target>Ereignis</target>
+      </trans-unit>
+      <trans-unit id="events.col.when" datatype="html">
+        <source>When</source>
+        <target>Wann</target>
+      </trans-unit>
+      <trans-unit id="events.empty" datatype="html">
+        <source>No events match the filter.</source>
+        <target>Keine Ereignisse entsprechen dem Filter.</target>
+      </trans-unit>
+      <trans-unit id="events.loading" datatype="html">
+        <source>Loading…</source>
+        <target>Wird geladen…</target>
+      </trans-unit>
+      <trans-unit id="events.loadMore" datatype="html">
+        <source>Load more</source>
+        <target>Mehr laden</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

@@ -13,6 +13,30 @@
   border-bottom: 1px solid var(--mm-border);
 }
 
+.masthead__nav {
+  display: flex;
+  gap: var(--mm-space-2);
+  margin-right: auto;
+  margin-left: var(--mm-space-5);
+}
+
+.masthead__nav a {
+  padding: var(--mm-space-2) var(--mm-space-3);
+  color: var(--mm-text-muted);
+  text-decoration: none;
+  border-radius: var(--mm-radius-sm);
+  font-weight: 600;
+
+  &:hover {
+    color: var(--mm-text);
+  }
+
+  &.is-active {
+    color: var(--mm-text);
+    background: var(--mm-surface-raised);
+  }
+}
+
 .masthead__user {
   display: flex;
   align-items: center;

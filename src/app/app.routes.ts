@@ -20,6 +20,12 @@ export const routes: Routes = [
     title: 'Fleet overview — Machine Monitor',
   },
   {
+    path: 'events',
+    canActivate: [authGuard],
+    loadComponent: () => import('@features/events/events-page').then((m) => m.EventsPage),
+    title: 'Events — Machine Monitor',
+  },
+  {
     path: 'machine/:tag',
     canActivate: [authGuard],
     loadComponent: () =>

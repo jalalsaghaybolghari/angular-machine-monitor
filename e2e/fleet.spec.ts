@@ -66,6 +66,34 @@ test.describe('Machine detail', () => {
   });
 });
 
+test.describe('Events feed', () => {
+  test('navigates to events and filters by severity', async ({ page }) => {
+    await signIn(page, 'operator');
+    await page.getByRole('link', { name: /^events$/i }).click();
+    await expect(page.getByRole('heading', { name: /^events$/i })).toBeVisible();
+
+    const rows = page.locator('table tbody tr');
+    await expect(rows.first()).toBeVisible();
+    const before = await rows.count();
+    expect(before).toBeGreaterThan(1);
+
+    // Filtering to critical narrows the list.
+    await page.getByLabel(/severity/i).selectOption('critical');
+    await expect(page.locator('.sev--critical').first()).toBeVisible();
+    await expect(page.locator('.sev--info')).toHaveCount(0);
+  });
+
+  test('the events page has no WCAG 2.2 AA violations', async ({ page }) => {
+    await signIn(page, 'operator');
+    await page.goto('/events');
+    await page.getByRole('heading', { name: /^events$/i }).waitFor();
+    const results = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+      .analyze();
+    expect(results.violations).toEqual([]);
+  });
+});
+
 test.describe('Acknowledge (role gate)', () => {
   test('an operator sees no acknowledge control', async ({ page }) => {
     await signIn(page, 'operator');

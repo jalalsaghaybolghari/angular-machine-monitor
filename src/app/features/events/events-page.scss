@@ -1,0 +1,143 @@
+:host {
+  display: block;
+}
+
+.events__header {
+  margin-bottom: var(--mm-space-5);
+}
+
+h1 {
+  margin: 0 0 var(--mm-space-1);
+  font-size: 1.5rem;
+}
+
+.events__subtitle {
+  margin: 0;
+  color: var(--mm-text-muted);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mm-space-4);
+  margin-bottom: var(--mm-space-4);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mm-space-1);
+}
+
+label {
+  font-size: 0.8125rem;
+  color: var(--mm-text-muted);
+}
+
+input,
+select {
+  min-height: var(--mm-target);
+  padding: 0 var(--mm-space-3);
+  background: var(--mm-bg);
+  color: var(--mm-text);
+  border: 1px solid var(--mm-border);
+  border-radius: var(--mm-radius-sm);
+  font-size: 1rem;
+}
+
+.events__count {
+  margin: 0 0 var(--mm-space-3);
+  color: var(--mm-text-muted);
+  font-size: 0.875rem;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--mm-surface);
+  border: 1px solid var(--mm-border);
+  border-radius: var(--mm-radius);
+  overflow: hidden;
+}
+
+th,
+td {
+  padding: var(--mm-space-3) var(--mm-space-4);
+  text-align: left;
+  border-bottom: 1px solid var(--mm-border);
+}
+
+thead th {
+  background: var(--mm-surface-raised);
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--mm-text-muted);
+}
+
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.mono {
+  font-family: var(--mm-font-mono);
+
+  a {
+    color: var(--mm-accent);
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.table__empty {
+  padding: var(--mm-space-6);
+  text-align: center;
+  color: var(--mm-text-muted);
+}
+
+.sev {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mm-space-2);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.sev__glyph {
+  font-size: 0.75rem;
+}
+
+.sev--info {
+  color: var(--mm-text-muted);
+}
+
+.sev--warning {
+  color: var(--mm-status-maintenance);
+}
+
+.sev--critical {
+  color: var(--mm-status-fault);
+}
+
+.events__more {
+  margin-top: var(--mm-space-4);
+  min-height: var(--mm-target);
+  padding: 0 var(--mm-space-5);
+  background: transparent;
+  color: var(--mm-text);
+  border: 1px solid var(--mm-border);
+  border-radius: var(--mm-radius-sm);
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    border-color: var(--mm-accent);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: progress;
+  }
+}
