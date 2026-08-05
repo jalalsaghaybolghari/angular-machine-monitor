@@ -1,0 +1,111 @@
+:host {
+  display: block;
+}
+
+.fleet__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--mm-space-4);
+  margin-bottom: var(--mm-space-5);
+}
+
+h1 {
+  margin: 0 0 var(--mm-space-1);
+  font-size: 1.5rem;
+}
+
+.fleet__subtitle {
+  margin: 0;
+  color: var(--mm-text-muted);
+}
+
+.fleet__reload {
+  min-height: var(--mm-target);
+  min-width: var(--mm-target);
+  padding: 0 var(--mm-space-4);
+  background: var(--mm-accent);
+  color: var(--mm-text-inverse);
+  border: 0;
+  border-radius: var(--mm-radius-sm);
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--mm-accent-strong);
+  }
+}
+
+.ribbon {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mm-space-4);
+  padding: var(--mm-space-4);
+  margin: 0 0 var(--mm-space-5);
+  list-style: none;
+  background: var(--mm-surface);
+  border: 1px solid var(--mm-border);
+  border-radius: var(--mm-radius);
+}
+
+.ribbon__item {
+  display: flex;
+  align-items: center;
+  gap: var(--mm-space-2);
+}
+
+.ribbon__count {
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.fleet__error {
+  padding: var(--mm-space-5);
+  background: var(--mm-surface);
+  border: 1px solid var(--mm-status-fault);
+  border-radius: var(--mm-radius);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--mm-surface);
+  border: 1px solid var(--mm-border);
+  border-radius: var(--mm-radius);
+  overflow: hidden;
+}
+
+th,
+td {
+  padding: var(--mm-space-3) var(--mm-space-4);
+  text-align: left;
+  border-bottom: 1px solid var(--mm-border);
+}
+
+thead th {
+  background: var(--mm-surface-raised);
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--mm-text-muted);
+}
+
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.mono {
+  font-family: var(--mm-font-mono);
+}
+
+.table__empty {
+  padding: var(--mm-space-6);
+  text-align: center;
+  color: var(--mm-text-muted);
+}

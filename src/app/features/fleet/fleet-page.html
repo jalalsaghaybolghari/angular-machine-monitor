@@ -1,0 +1,90 @@
+<section class="fleet" aria-labelledby="fleet-heading">
+  <header class="fleet__header">
+    <div>
+      <h1 id="fleet-heading" i18n="@@fleet.heading">Fleet overview</h1>
+      <p class="fleet__subtitle" i18n="@@fleet.subtitle">
+        Live status across every machine on the floor.
+      </p>
+    </div>
+    <button type="button" class="fleet__reload" (click)="reload()" i18n="@@fleet.reload">
+      Reload
+    </button>
+  </header>
+
+  <!-- Status ribbon: one count per status, each with badge + number. -->
+  <ul class="ribbon" aria-label="Fleet summary by status" i18n-aria-label="@@fleet.ribbonLabel">
+    @for (s of statuses; track s) {
+      <li class="ribbon__item">
+        <mm-status-badge [status]="s" />
+        <span class="ribbon__count">{{ summary()[s] }}</span>
+      </li>
+    }
+  </ul>
+
+  <!-- Polite live region: announces load state without stealing focus. -->
+  <p class="mm-visually-hidden" role="status" aria-live="polite">
+    @switch (status()) {
+      @case ('loading') {
+        <span i18n="@@fleet.status.loading">Loading fleet…</span>
+      }
+      @case ('ready') {
+        <span i18n="@@fleet.status.ready">{{ total() }} machines loaded.</span>
+      }
+      @case ('error') {
+        <span i18n="@@fleet.status.error">Could not load the fleet.</span>
+      }
+    }
+  </p>
+
+  @switch (status()) {
+    @case ('error') {
+      <div class="fleet__error" role="alert">
+        <p i18n="@@fleet.error.body">The fleet could not be loaded. The API may be offline.</p>
+        <button type="button" class="fleet__reload" (click)="reload()" i18n="@@fleet.retry">
+          Try again
+        </button>
+      </div>
+    }
+    @default {
+      <table class="table">
+        <caption class="mm-visually-hidden" i18n="@@fleet.table.caption">
+          Machines with current status, temperature, error rate and last update.
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col" i18n="@@fleet.col.tag">Tag</th>
+            <th scope="col" i18n="@@fleet.col.name">Machine</th>
+            <th scope="col" i18n="@@fleet.col.line">Line</th>
+            <th scope="col" i18n="@@fleet.col.status">Status</th>
+            <th scope="col" class="num" i18n="@@fleet.col.temp">Temp (°C)</th>
+            <th scope="col" class="num" i18n="@@fleet.col.error">Errors ‰</th>
+            <th scope="col" i18n="@@fleet.col.updated">Updated</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (m of machines(); track m.tag) {
+            <tr>
+              <td class="mono">{{ m.tag }}</td>
+              <td>{{ m.name }}</td>
+              <td>{{ m.line }}</td>
+              <td><mm-status-badge [status]="m.status" /></td>
+              <td class="num">{{ m.temperatureC }}</td>
+              <td class="num">{{ m.errorRate }}</td>
+              <td>{{ m.updatedAt | relativeTime: now() }}</td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="7" class="table__empty">
+                @if (status() === 'loading') {
+                  <span i18n="@@fleet.loadingRow">Loading machines…</span>
+                } @else {
+                  <span i18n="@@fleet.emptyRow">No machines to show.</span>
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  }
+</section>
