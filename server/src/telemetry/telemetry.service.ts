@@ -1,0 +1,126 @@
+import { Injectable, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
+
+import { Machine, MachineStatus } from './machine';
+
+interface LineSeed {
+  readonly prefix: string;
+  readonly line: string;
+  readonly count: number;
+  readonly baseTemp: number;
+}
+
+const LINES: readonly LineSeed[] = [
+  { prefix: 'EXT', line: 'Extrusion', count: 6, baseTemp: 62 },
+  { prefix: 'INJ', line: 'Injection', count: 6, baseTemp: 48 },
+  { prefix: 'ASM', line: 'Assembly', count: 6, baseTemp: 34 },
+  { prefix: 'PKG', line: 'Packaging', count: 6, baseTemp: 30 },
+];
+
+/**
+ * In-memory telemetry simulator. It seeds a fixed fleet and nudges every
+ * machine on a timer so the dashboard visibly moves without any hardware.
+ *
+ * This is deliberately not persisted: the REST snapshot is always "now", and
+ * historical queries come from the (later) downsampled history endpoint. The
+ * simulation is seeded deterministically so a fresh boot always looks the same.
+ */
+@Injectable()
+export class TelemetryService implements OnModuleInit, OnModuleDestroy {
+  private machines: Machine[] = [];
+  private tick = 0;
+  private timer?: ReturnType<typeof setInterval>;
+
+  onModuleInit(): void {
+    this.machines = seedFleet();
+    this.timer = setInterval(() => this.advance(), 3000);
+  }
+
+  onModuleDestroy(): void {
+    if (this.timer) {
+      clearInterval(this.timer);
+    }
+  }
+
+  /** Current snapshot of the whole fleet. */
+  list(): Machine[] {
+    return this.machines.map((m) => ({ ...m }));
+  }
+
+  /** Nudge every machine one step: a little thermal drift, rare status flips. */
+  private advance(): void {
+    this.tick += 1;
+    const stamp = new Date().toISOString();
+    this.machines = this.machines.map((m, index) => {
+      const drift = wobble(this.tick + index);
+      const temperatureC = round1(clamp(m.temperatureC + drift, 20, 110));
+      const status = nextStatus(m.status, temperatureC);
+      const errorRate = round1(errorRateFor(status, m.errorRate, this.tick + index));
+      return { ...m, temperatureC, errorRate, status, updatedAt: stamp };
+    });
+  }
+}
+
+function seedFleet(): Machine[] {
+  const now = new Date().toISOString();
+  const machines: Machine[] = [];
+  for (const seed of LINES) {
+    for (let i = 1; i <= seed.count; i += 1) {
+      const n = machines.length;
+      const status = SEED_STATUSES[n % SEED_STATUSES.length];
+      machines.push({
+        tag: `${seed.prefix}-${String(i).padStart(2, '0')}`,
+        name: `${seed.line} ${i}`,
+        line: seed.line,
+        status,
+        temperatureC: round1(seed.baseTemp + (n % 5)),
+        errorRate: status === 'fault' ? 8.5 : round1((n % 4) * 0.6),
+        updatedAt: now,
+      });
+    }
+  }
+  return machines;
+}
+
+// A fixed opening spread so the ribbon shows all four states on first paint.
+const SEED_STATUSES: readonly MachineStatus[] = [
+  'running',
+  'running',
+  'running',
+  'idle',
+  'maintenance',
+  'fault',
+];
+
+function nextStatus(current: MachineStatus, temperatureC: number): MachineStatus {
+  if (current === 'maintenance') {
+    return 'maintenance';
+  }
+  if (temperatureC > 95) {
+    return 'fault';
+  }
+  if (current === 'fault' && temperatureC < 80) {
+    return 'running';
+  }
+  return current;
+}
+
+function errorRateFor(status: MachineStatus, previous: number, seed: number): number {
+  if (status === 'fault') {
+    return clamp(previous + 0.5, 5, 15);
+  }
+  return clamp(Math.abs(wobble(seed)) * 2, 0, 4);
+}
+
+// Deterministic pseudo-noise in roughly [-1.5, 1.5]; no Math.random so a boot
+// is reproducible and tests are stable.
+function wobble(seed: number): number {
+  return Math.sin(seed * 12.9898) * 1.5;
+}
+
+function clamp(value: number, min: number, max: number): number {
+  return Math.min(max, Math.max(min, value));
+}
+
+function round1(value: number): number {
+  return Math.round(value * 10) / 10;
+}
