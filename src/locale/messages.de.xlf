@@ -166,6 +166,14 @@
         <source>Could not acknowledge <x id="tag" equiv-text="tag"/>.</source>
         <target><x id="tag" equiv-text="tag"/> konnte nicht bestätigt werden.</target>
       </trans-unit>
+      <trans-unit id="fleet.live" datatype="html">
+        <source>Live</source>
+        <target>Live</target>
+      </trans-unit>
+      <trans-unit id="fleet.reconnecting" datatype="html">
+        <source>Reconnecting…</source>
+        <target>Verbindung wird wiederhergestellt…</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

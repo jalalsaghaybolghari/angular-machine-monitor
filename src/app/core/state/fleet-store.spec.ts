@@ -1,8 +1,10 @@
+import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { Observable, of, throwError } from 'rxjs';
+import { Observable, Subject, of, throwError } from 'rxjs';
 
 import { Machine } from '@core/models/machine';
 import { TelemetryService } from '@core/telemetry/telemetry.service';
+import { StreamStatus, TelemetryStream } from '@core/telemetry/telemetry-stream';
 import { FleetStore } from './fleet-store';
 
 const sample: Machine[] = [
@@ -46,14 +48,28 @@ class FakeTelemetry {
   }
 }
 
+class FakeStream {
+  readonly status = signal<StreamStatus>('idle');
+  readonly frames = new Subject<Machine[]>();
+  connect(): Observable<Machine[]> {
+    return this.frames.asObservable();
+  }
+}
+
 describe('FleetStore', () => {
   let store: FleetStore;
   let telemetry: FakeTelemetry;
+  let stream: FakeStream;
 
   beforeEach(() => {
     telemetry = new FakeTelemetry();
+    stream = new FakeStream();
     TestBed.configureTestingModule({
-      providers: [FleetStore, { provide: TelemetryService, useValue: telemetry }],
+      providers: [
+        FleetStore,
+        { provide: TelemetryService, useValue: telemetry },
+        { provide: TelemetryStream, useValue: stream },
+      ],
     });
     store = TestBed.inject(FleetStore);
   });
@@ -63,14 +79,23 @@ describe('FleetStore', () => {
     expect(store.total()).toBe(0);
   });
 
-  it('loads machines and derives the summary', () => {
+  it('connects and updates machines on each streamed snapshot', () => {
+    store.connect();
+    expect(store.status()).toBe('loading');
+    stream.frames.next(sample);
+    expect(store.status()).toBe('ready');
+    expect(store.total()).toBe(2);
+    expect(store.summary()).toEqual({ running: 1, idle: 0, maintenance: 0, fault: 1 });
+  });
+
+  it('loads a one-shot snapshot and derives the summary', () => {
     store.load();
     expect(store.status()).toBe('ready');
     expect(store.total()).toBe(2);
     expect(store.summary()).toEqual({ running: 1, idle: 0, maintenance: 0, fault: 1 });
   });
 
-  it('moves to error state when the fetch fails', () => {
+  it('moves to error state when the one-shot fetch fails', () => {
     telemetry.result = throwError(() => new Error('offline'));
     store.load();
     expect(store.status()).toBe('error');

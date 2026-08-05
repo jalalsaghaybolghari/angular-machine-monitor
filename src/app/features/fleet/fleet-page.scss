@@ -20,6 +20,36 @@ h1 {
   color: var(--mm-text-muted);
 }
 
+.fleet__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--mm-space-4);
+}
+
+.live {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mm-space-2);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--mm-text-muted);
+}
+
+.live__dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--mm-status-idle);
+}
+
+.live--on {
+  color: var(--mm-status-running);
+
+  .live__dot {
+    background: var(--mm-status-running);
+  }
+}
+
 .fleet__reload {
   min-height: var(--mm-target);
   min-width: var(--mm-target);

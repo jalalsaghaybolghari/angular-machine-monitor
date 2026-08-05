@@ -36,6 +36,7 @@ export class FleetPage implements OnInit, OnDestroy {
   protected readonly summary = this.store.summary;
   protected readonly total = this.store.total;
   protected readonly status = this.store.status;
+  protected readonly streamStatus = this.store.streamStatus;
   protected readonly acknowledging = this.store.acknowledging;
   protected readonly announcement = this.store.announcement;
   protected readonly statuses = MACHINE_STATUSES;
@@ -45,18 +46,19 @@ export class FleetPage implements OnInit, OnDestroy {
   private timer?: ReturnType<typeof setInterval>;
 
   ngOnInit(): void {
-    this.store.load();
+    this.store.connect();
     this.timer = setInterval(() => this.now.set(nowMs()), 5000);
   }
 
   ngOnDestroy(): void {
+    this.store.disconnect();
     if (this.timer !== undefined) {
       clearInterval(this.timer);
     }
   }
 
   protected reload(): void {
-    this.store.load();
+    this.store.connect();
   }
 
   protected acknowledge(tag: string): void {

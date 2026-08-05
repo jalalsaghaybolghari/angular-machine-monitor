@@ -27,14 +27,14 @@
         <source>Acknowledged <x id="tag" equiv-text="tag"/>.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/state/fleet-store.ts</context>
-          <context context-type="linenumber">64</context>
+          <context context-type="linenumber">97</context>
         </context-group>
       </trans-unit>
       <trans-unit id="fleet.ack.failed" datatype="html">
         <source>Could not acknowledge <x id="tag" equiv-text="tag"/>.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/state/fleet-store.ts</context>
-          <context context-type="linenumber">68</context>
+          <context context-type="linenumber">101</context>
         </context-group>
       </trans-unit>
       <trans-unit id="login.heading" datatype="html">
@@ -100,151 +100,165 @@
           <context context-type="linenumber">6,8</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="fleet.live" datatype="html">
+        <source>Live</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/fleet/fleet-page.html</context>
+          <context context-type="linenumber">13,14</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="fleet.reconnecting" datatype="html">
+        <source>Reconnecting…</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/fleet/fleet-page.html</context>
+          <context context-type="linenumber">15,18</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="fleet.reload" datatype="html">
         <source> Reload </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/fleet/fleet-page.html</context>
-          <context context-type="linenumber">10,12</context>
+          <context context-type="linenumber">19,21</context>
         </context-group>
       </trans-unit>
       <trans-unit id="fleet.ribbonLabel" datatype="html">
         <source>Fleet summary by status</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/fleet/fleet-page.html</context>
-          <context context-type="linenumber">15</context>
+          <context context-type="linenumber">25</context>
         </context-group>
       </trans-unit>
       <trans-unit id="fleet.status.loading" datatype="html">
         <source>Loading fleet…</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/fleet/fleet-page.html</context>
-          <context context-type="linenumber">28,30</context>
+          <context context-type="linenumber">38,40</context>
         </context-group>
       </trans-unit>
       <trans-unit id="fleet.status.ready" datatype="html">
         <source><x id="INTERPOLATION" equiv-text="{{ total() }}"/> machines loaded.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/fleet/fleet-page.html</context>
-          <context context-type="linenumber">31,33</context>
+          <context context-type="linenumber">41,43</context>
         </context-group>
       </trans-unit>
       <trans-unit id="fleet.status.error" datatype="html">
         <source>Could not load the fleet.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/fleet/fleet-page.html</context>
-          <context context-type="linenumber">34,37</context>
+          <context context-type="linenumber">44,47</context>
         </context-group>
       </trans-unit>
       <trans-unit id="fleet.error.body" datatype="html">
         <source>The fleet could not be loaded. The API may be offline.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/fleet/fleet-page.html</context>
-          <context context-type="linenumber">43,44</context>
+          <context context-type="linenumber">53,54</context>
         </context-group>
       </trans-unit>
       <trans-unit id="fleet.retry" datatype="html">
         <source> Try again </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/fleet/fleet-page.html</context>
-          <context context-type="linenumber">45,46</context>
+          <context context-type="linenumber">55,56</context>
         </context-group>
       </trans-unit>
       <trans-unit id="fleet.table.caption" datatype="html">
         <source> Machines with current status, temperature, error rate and last update. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/fleet/fleet-page.html</context>
-          <context context-type="linenumber">52,54</context>
+          <context context-type="linenumber">62,64</context>
         </context-group>
       </trans-unit>
       <trans-unit id="fleet.col.tag" datatype="html">
         <source>Tag</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/fleet/fleet-page.html</context>
-          <context context-type="linenumber">57</context>
+          <context context-type="linenumber">67</context>
         </context-group>
       </trans-unit>
       <trans-unit id="fleet.col.name" datatype="html">
         <source>Machine</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/fleet/fleet-page.html</context>
-          <context context-type="linenumber">57,58</context>
+          <context context-type="linenumber">67,68</context>
         </context-group>
       </trans-unit>
       <trans-unit id="fleet.col.line" datatype="html">
         <source>Line</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/fleet/fleet-page.html</context>
-          <context context-type="linenumber">58,59</context>
+          <context context-type="linenumber">68,69</context>
         </context-group>
       </trans-unit>
       <trans-unit id="fleet.col.status" datatype="html">
         <source>Status</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/fleet/fleet-page.html</context>
-          <context context-type="linenumber">59,60</context>
+          <context context-type="linenumber">69,70</context>
         </context-group>
       </trans-unit>
       <trans-unit id="fleet.col.temp" datatype="html">
         <source>Temp (°C)</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/fleet/fleet-page.html</context>
-          <context context-type="linenumber">60,61</context>
+          <context context-type="linenumber">70,71</context>
         </context-group>
       </trans-unit>
       <trans-unit id="fleet.col.error" datatype="html">
         <source>Errors ‰</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/fleet/fleet-page.html</context>
-          <context context-type="linenumber">61,62</context>
+          <context context-type="linenumber">71,72</context>
         </context-group>
       </trans-unit>
       <trans-unit id="fleet.col.updated" datatype="html">
         <source>Updated</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/fleet/fleet-page.html</context>
-          <context context-type="linenumber">62,63</context>
+          <context context-type="linenumber">72,73</context>
         </context-group>
       </trans-unit>
       <trans-unit id="fleet.col.action" datatype="html">
         <source>Action</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/fleet/fleet-page.html</context>
-          <context context-type="linenumber">63,65</context>
+          <context context-type="linenumber">73,75</context>
         </context-group>
       </trans-unit>
       <trans-unit id="fleet.ack.by" datatype="html">
         <source>Ack&apos;d by <x id="INTERPOLATION" equiv-text="{{ m.acknowledgedBy }}"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/fleet/fleet-page.html</context>
-          <context context-type="linenumber">78,79</context>
+          <context context-type="linenumber">88,89</context>
         </context-group>
       </trans-unit>
       <trans-unit id="fleet.ack.button" datatype="html">
         <source> Acknowledge </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/fleet/fleet-page.html</context>
-          <context context-type="linenumber">89,90</context>
+          <context context-type="linenumber">99,100</context>
         </context-group>
       </trans-unit>
       <trans-unit id="fleet.loadingRow" datatype="html">
         <source>Loading machines…</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/fleet/fleet-page.html</context>
-          <context context-type="linenumber">98,99</context>
+          <context context-type="linenumber">108,109</context>
         </context-group>
       </trans-unit>
       <trans-unit id="fleet.emptyRow" datatype="html">
         <source>No machines to show.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/fleet/fleet-page.html</context>
-          <context context-type="linenumber">100,102</context>
+          <context context-type="linenumber">110,112</context>
         </context-group>
       </trans-unit>
       <trans-unit id="status.running" datatype="html">
         <source>Running</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/fleet/fleet-page.ts</context>
-          <context context-type="linenumber">76</context>
+          <context context-type="linenumber">78</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/status-badge/status-badge.ts</context>
@@ -255,7 +269,7 @@
         <source>Idle</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/fleet/fleet-page.ts</context>
-          <context context-type="linenumber">77</context>
+          <context context-type="linenumber">79</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/status-badge/status-badge.ts</context>
@@ -266,7 +280,7 @@
         <source>Maintenance</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/fleet/fleet-page.ts</context>
-          <context context-type="linenumber">78</context>
+          <context context-type="linenumber">80</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/status-badge/status-badge.ts</context>
@@ -277,7 +291,7 @@
         <source>Fault</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/fleet/fleet-page.ts</context>
-          <context context-type="linenumber">79</context>
+          <context context-type="linenumber">81</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/status-badge/status-badge.ts</context>

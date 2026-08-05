@@ -6,9 +6,19 @@
         Live status across every machine on the floor.
       </p>
     </div>
-    <button type="button" class="fleet__reload" (click)="reload()" i18n="@@fleet.reload">
-      Reload
-    </button>
+    <div class="fleet__actions">
+      <span class="live" [class.live--on]="streamStatus() === 'live'">
+        <span class="live__dot" aria-hidden="true"></span>
+        @if (streamStatus() === 'live') {
+          <span i18n="@@fleet.live">Live</span>
+        } @else {
+          <span i18n="@@fleet.reconnecting">Reconnecting…</span>
+        }
+      </span>
+      <button type="button" class="fleet__reload" (click)="reload()" i18n="@@fleet.reload">
+        Reload
+      </button>
+    </div>
   </header>
 
   <!-- Status ribbon: one count per status, each with badge + number. -->

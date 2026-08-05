@@ -1,4 +1,5 @@
-import { Controller, Get, Param, Post, Req, UseGuards } from '@nestjs/common';
+import { Controller, Get, MessageEvent, Param, Post, Req, Sse, UseGuards } from '@nestjs/common';
+import { Observable, map } from 'rxjs';
 
 import { AuthedRequest, RolesGuard } from '../auth/roles.guard';
 import { Roles } from '../auth/roles.decorator';
@@ -13,6 +14,17 @@ export class TelemetryController {
   @Get('machines')
   machines(): Machine[] {
     return this.telemetry.list();
+  }
+
+  /**
+   * GET /api/telemetry/stream — Server-Sent Events pushing a fresh fleet
+   * snapshot on every simulator tick. Public, like the snapshot endpoint:
+   * EventSource cannot send an Authorization header, and telemetry is not
+   * sensitive. The client route that shows it is still auth-guarded.
+   */
+  @Sse('telemetry/stream')
+  stream(): Observable<MessageEvent> {
+    return this.telemetry.stream().pipe(map((machines): MessageEvent => ({ data: machines })));
   }
 
   /**

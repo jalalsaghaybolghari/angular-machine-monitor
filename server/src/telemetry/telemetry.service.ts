@@ -1,4 +1,5 @@
 import { Injectable, NotFoundException, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
+import { Observable, Subject, concat, of } from 'rxjs';
 
 import { Machine, MachineStatus } from './machine';
 
@@ -30,6 +31,8 @@ export class TelemetryService implements OnModuleInit, OnModuleDestroy {
   private machines: Machine[] = [];
   private tick = 0;
   private timer?: ReturnType<typeof setInterval>;
+  /** Fan-out of fleet snapshots to every open SSE client. */
+  private readonly updates = new Subject<Machine[]>();
 
   onModuleInit(): void {
     this.machines = seedFleet();
@@ -40,11 +43,21 @@ export class TelemetryService implements OnModuleInit, OnModuleDestroy {
     if (this.timer) {
       clearInterval(this.timer);
     }
+    this.updates.complete();
   }
 
   /** Current snapshot of the whole fleet. */
   list(): Machine[] {
     return this.machines.map((m) => ({ ...m }));
+  }
+
+  /**
+   * A live stream of fleet snapshots for SSE: the current state immediately,
+   * then a fresh snapshot on every tick and every acknowledgement. New clients
+   * get the current picture without waiting up to a full tick for the first.
+   */
+  stream(): Observable<Machine[]> {
+    return concat(of(this.list()), this.updates.asObservable());
   }
 
   /**
@@ -59,6 +72,7 @@ export class TelemetryService implements OnModuleInit, OnModuleDestroy {
     machine.status = 'maintenance';
     machine.acknowledgedBy = username;
     machine.acknowledgedAt = new Date().toISOString();
+    this.updates.next(this.list());
     return { ...machine };
   }
 
@@ -83,6 +97,7 @@ export class TelemetryService implements OnModuleInit, OnModuleDestroy {
         acknowledgedAt: acknowledged ? m.acknowledgedAt : null,
       };
     });
+    this.updates.next(this.list());
   }
 }
 
