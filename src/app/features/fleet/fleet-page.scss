@@ -109,3 +109,29 @@ tbody tr:last-child td {
   text-align: center;
   color: var(--mm-text-muted);
 }
+
+.action__btn {
+  min-height: var(--mm-target);
+  padding: 0 var(--mm-space-3);
+  background: var(--mm-accent);
+  color: var(--mm-text-inverse);
+  border: 0;
+  border-radius: var(--mm-radius-sm);
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background: var(--mm-accent-strong);
+  }
+
+  &[aria-busy='true'],
+  &:disabled {
+    opacity: 0.6;
+    cursor: progress;
+  }
+}
+
+.action__ack {
+  font-size: 0.8125rem;
+  color: var(--mm-text-muted);
+}

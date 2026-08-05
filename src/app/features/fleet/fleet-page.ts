@@ -10,6 +10,7 @@ import {
 import { MACHINE_STATUSES, MachineStatus } from '@core/models/machine';
 import { FleetStore } from '@core/state/fleet-store';
 import { RelativeTimePipe } from '@shared/pipes/relative-time-pipe';
+import { HasRoleDirective } from '@shared/directives/has-role';
 import { StatusBadge } from '@shared/status-badge/status-badge';
 
 /**
@@ -24,7 +25,7 @@ import { StatusBadge } from '@shared/status-badge/status-badge';
 @Component({
   selector: 'mm-fleet-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [StatusBadge, RelativeTimePipe],
+  imports: [StatusBadge, RelativeTimePipe, HasRoleDirective],
   templateUrl: './fleet-page.html',
   styleUrl: './fleet-page.scss',
 })
@@ -35,6 +36,8 @@ export class FleetPage implements OnInit, OnDestroy {
   protected readonly summary = this.store.summary;
   protected readonly total = this.store.total;
   protected readonly status = this.store.status;
+  protected readonly acknowledging = this.store.acknowledging;
+  protected readonly announcement = this.store.announcement;
   protected readonly statuses = MACHINE_STATUSES;
 
   /** Ticks once every 5s so relative times stay fresh without a timer per row. */
@@ -54,6 +57,10 @@ export class FleetPage implements OnInit, OnDestroy {
 
   protected reload(): void {
     this.store.load();
+  }
+
+  protected acknowledge(tag: string): void {
+    this.store.acknowledge(tag);
   }
 
   protected statusLabel(status: MachineStatus): string {

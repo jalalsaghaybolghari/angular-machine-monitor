@@ -1,4 +1,4 @@
-import { Injectable, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
+import { Injectable, NotFoundException, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
 
 import { Machine, MachineStatus } from './machine';
 
@@ -20,9 +20,10 @@ const LINES: readonly LineSeed[] = [
  * In-memory telemetry simulator. It seeds a fixed fleet and nudges every
  * machine on a timer so the dashboard visibly moves without any hardware.
  *
- * This is deliberately not persisted: the REST snapshot is always "now", and
- * historical queries come from the (later) downsampled history endpoint. The
- * simulation is seeded deterministically so a fresh boot always looks the same.
+ * Faults are sticky: a machine in fault stays in fault until a supervisor
+ * acknowledges it, at which point it moves to maintenance. That is what makes
+ * the acknowledge action meaningful — an auto-clearing fault would give a
+ * supervisor nothing to act on.
  */
 @Injectable()
 export class TelemetryService implements OnModuleInit, OnModuleDestroy {
@@ -46,6 +47,21 @@ export class TelemetryService implements OnModuleInit, OnModuleDestroy {
     return this.machines.map((m) => ({ ...m }));
   }
 
+  /**
+   * Record that `username` acknowledged the machine's fault and move it to
+   * maintenance. Throws if the tag is unknown.
+   */
+  acknowledge(tag: string, username: string): Machine {
+    const machine = this.machines.find((m) => m.tag === tag);
+    if (!machine) {
+      throw new NotFoundException(`Unknown machine: ${tag}`);
+    }
+    machine.status = 'maintenance';
+    machine.acknowledgedBy = username;
+    machine.acknowledgedAt = new Date().toISOString();
+    return { ...machine };
+  }
+
   /** Nudge every machine one step: a little thermal drift, rare status flips. */
   private advance(): void {
     this.tick += 1;
@@ -55,7 +71,17 @@ export class TelemetryService implements OnModuleInit, OnModuleDestroy {
       const temperatureC = round1(clamp(m.temperatureC + drift, 20, 110));
       const status = nextStatus(m.status, temperatureC);
       const errorRate = round1(errorRateFor(status, m.errorRate, this.tick + index));
-      return { ...m, temperatureC, errorRate, status, updatedAt: stamp };
+      // A fault that has cleared drops its acknowledgement; a live fault keeps it.
+      const acknowledged = status === 'fault' || status === 'maintenance';
+      return {
+        ...m,
+        temperatureC,
+        errorRate,
+        status,
+        updatedAt: stamp,
+        acknowledgedBy: acknowledged ? m.acknowledgedBy : null,
+        acknowledgedAt: acknowledged ? m.acknowledgedAt : null,
+      };
     });
   }
 }
@@ -75,6 +101,8 @@ function seedFleet(): Machine[] {
         temperatureC: round1(seed.baseTemp + (n % 5)),
         errorRate: status === 'fault' ? 8.5 : round1((n % 4) * 0.6),
         updatedAt: now,
+        acknowledgedBy: null,
+        acknowledgedAt: null,
       });
     }
   }
@@ -95,11 +123,12 @@ function nextStatus(current: MachineStatus, temperatureC: number): MachineStatus
   if (current === 'maintenance') {
     return 'maintenance';
   }
-  if (temperatureC > 95) {
+  // Sticky: a fault clears only through acknowledgement, never on its own.
+  if (current === 'fault') {
     return 'fault';
   }
-  if (current === 'fault' && temperatureC < 80) {
-    return 'running';
+  if (temperatureC > 95) {
+    return 'fault';
   }
   return current;
 }

@@ -9,4 +9,8 @@ export interface Machine {
   temperatureC: number;
   errorRate: number;
   updatedAt: string;
+  /** Who acknowledged the current fault, or null. Cleared when it recovers. */
+  acknowledgedBy: string | null;
+  /** ISO-8601 time of acknowledgement, or null. */
+  acknowledgedAt: string | null;
 }

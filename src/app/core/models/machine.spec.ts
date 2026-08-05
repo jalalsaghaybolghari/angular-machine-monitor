@@ -9,6 +9,8 @@ function machine(tag: string, status: Machine['status']): Machine {
     temperatureC: 40,
     errorRate: 1,
     updatedAt: '2026-08-05T10:00:00.000Z',
+    acknowledgedBy: null,
+    acknowledgedAt: null,
   };
 }
 

@@ -1,5 +1,7 @@
-import { Controller, Get } from '@nestjs/common';
+import { Controller, Get, Param, Post, Req, UseGuards } from '@nestjs/common';
 
+import { AuthedRequest, RolesGuard } from '../auth/roles.guard';
+import { Roles } from '../auth/roles.decorator';
 import { Machine } from './machine';
 import { TelemetryService } from './telemetry.service';
 
@@ -11,5 +13,17 @@ export class TelemetryController {
   @Get('machines')
   machines(): Machine[] {
     return this.telemetry.list();
+  }
+
+  /**
+   * POST /api/machines/:tag/acknowledge — supervisor acknowledges a fault.
+   * The guard is the real check; the client's `*mmHasRole` only hides the button.
+   */
+  @Post('machines/:tag/acknowledge')
+  @UseGuards(RolesGuard)
+  @Roles('supervisor')
+  acknowledge(@Param('tag') tag: string, @Req() req: AuthedRequest): Machine {
+    const username = req.user?.username ?? 'unknown';
+    return this.telemetry.acknowledge(tag, username);
   }
 }

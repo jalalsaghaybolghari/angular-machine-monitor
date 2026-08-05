@@ -146,6 +146,26 @@
         <source> Demo accounts: <x id="START_TAG_CODE" ctype="x-code" equiv-text="&lt;code&gt;"/>operator<x id="CLOSE_TAG_CODE" ctype="x-code" equiv-text="&lt;/code&gt;"/> / <x id="START_TAG_CODE" ctype="x-code" equiv-text="&lt;code&gt;"/>operator<x id="CLOSE_TAG_CODE" ctype="x-code" equiv-text="&lt;/code&gt;"/> and <x id="START_TAG_CODE" ctype="x-code" equiv-text="&lt;code&gt;"/>supervisor<x id="CLOSE_TAG_CODE" ctype="x-code" equiv-text="&lt;/code&gt;"/> / <x id="START_TAG_CODE" ctype="x-code" equiv-text="&lt;code&gt;"/>supervisor<x id="CLOSE_TAG_CODE" ctype="x-code" equiv-text="&lt;/code&gt;"/>. </source>
         <target> Demo-Konten: <x id="START_TAG_CODE" ctype="x-code" equiv-text="&lt;code&gt;"/>operator<x id="CLOSE_TAG_CODE" ctype="x-code" equiv-text="&lt;/code&gt;"/> / <x id="START_TAG_CODE" ctype="x-code" equiv-text="&lt;code&gt;"/>operator<x id="CLOSE_TAG_CODE" ctype="x-code" equiv-text="&lt;/code&gt;"/> und <x id="START_TAG_CODE" ctype="x-code" equiv-text="&lt;code&gt;"/>supervisor<x id="CLOSE_TAG_CODE" ctype="x-code" equiv-text="&lt;/code&gt;"/> / <x id="START_TAG_CODE" ctype="x-code" equiv-text="&lt;code&gt;"/>supervisor<x id="CLOSE_TAG_CODE" ctype="x-code" equiv-text="&lt;/code&gt;"/>. </target>
       </trans-unit>
+      <trans-unit id="fleet.col.action" datatype="html">
+        <source>Action</source>
+        <target>Aktion</target>
+      </trans-unit>
+      <trans-unit id="fleet.ack.by" datatype="html">
+        <source>Ack&apos;d by <x id="INTERPOLATION" equiv-text="{{ m.acknowledgedBy }}"/></source>
+        <target>Best. von <x id="INTERPOLATION" equiv-text="{{ m.acknowledgedBy }}"/></target>
+      </trans-unit>
+      <trans-unit id="fleet.ack.button" datatype="html">
+        <source> Acknowledge </source>
+        <target> Bestätigen </target>
+      </trans-unit>
+      <trans-unit id="fleet.ack.done" datatype="html">
+        <source>Acknowledged <x id="tag" equiv-text="tag"/>.</source>
+        <target><x id="tag" equiv-text="tag"/> bestätigt.</target>
+      </trans-unit>
+      <trans-unit id="fleet.ack.failed" datatype="html">
+        <source>Could not acknowledge <x id="tag" equiv-text="tag"/>.</source>
+        <target><x id="tag" equiv-text="tag"/> konnte nicht bestätigt werden.</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

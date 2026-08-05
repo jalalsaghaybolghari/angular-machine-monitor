@@ -19,4 +19,9 @@ export class TelemetryService {
   fetchMachines(): Observable<Machine[]> {
     return this.http.get<Machine[]>('/api/machines');
   }
+
+  /** Acknowledge a machine's fault (supervisor only, enforced server-side). */
+  acknowledge(tag: string): Observable<Machine> {
+    return this.http.post<Machine>(`/api/machines/${encodeURIComponent(tag)}/acknowledge`, {});
+  }
 }

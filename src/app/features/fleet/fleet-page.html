@@ -21,7 +21,7 @@
     }
   </ul>
 
-  <!-- Polite live region: announces load state without stealing focus. -->
+  <!-- Polite live region: load state + acknowledgement result, never steals focus. -->
   <p class="mm-visually-hidden" role="status" aria-live="polite">
     @switch (status()) {
       @case ('loading') {
@@ -34,6 +34,7 @@
         <span i18n="@@fleet.status.error">Could not load the fleet.</span>
       }
     }
+    {{ announcement() }}
   </p>
 
   @switch (status()) {
@@ -59,6 +60,7 @@
             <th scope="col" class="num" i18n="@@fleet.col.temp">Temp (°C)</th>
             <th scope="col" class="num" i18n="@@fleet.col.error">Errors ‰</th>
             <th scope="col" i18n="@@fleet.col.updated">Updated</th>
+            <th scope="col" i18n="@@fleet.col.action">Action</th>
           </tr>
         </thead>
         <tbody>
@@ -71,10 +73,27 @@
               <td class="num">{{ m.temperatureC }}</td>
               <td class="num">{{ m.errorRate }}</td>
               <td>{{ m.updatedAt | relativeTime: now() }}</td>
+              <td class="action">
+                @if (m.acknowledgedBy) {
+                  <span class="action__ack" i18n="@@fleet.ack.by">Ack'd by {{ m.acknowledgedBy }}</span>
+                } @else if (m.status === 'fault') {
+                  <button
+                    *mmHasRole="'supervisor'"
+                    type="button"
+                    class="action__btn"
+                    [attr.aria-busy]="acknowledging().has(m.tag)"
+                    [disabled]="acknowledging().has(m.tag)"
+                    (click)="acknowledge(m.tag)"
+                    i18n="@@fleet.ack.button"
+                  >
+                    Acknowledge
+                  </button>
+                }
+              </td>
             </tr>
           } @empty {
             <tr>
-              <td colspan="7" class="table__empty">
+              <td colspan="8" class="table__empty">
                 @if (status() === 'loading') {
                   <span i18n="@@fleet.loadingRow">Loading machines…</span>
                 } @else {

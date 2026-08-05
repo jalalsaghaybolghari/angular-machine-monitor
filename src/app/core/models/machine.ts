@@ -30,6 +30,10 @@ export interface Machine {
   readonly errorRate: number;
   /** ISO-8601 timestamp of the last sample. */
   readonly updatedAt: string;
+  /** Who acknowledged the current fault, or null. */
+  readonly acknowledgedBy: string | null;
+  /** ISO-8601 time of acknowledgement, or null. */
+  readonly acknowledgedAt: string | null;
 }
 
 /** Count of machines in each status — drives the fleet ribbon. */

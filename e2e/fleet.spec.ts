@@ -48,3 +48,18 @@ test.describe('Fleet dashboard', () => {
   });
 });
 
+test.describe('Acknowledge (role gate)', () => {
+  test('an operator sees no acknowledge control', async ({ page }) => {
+    await signIn(page, 'operator');
+    await expect(page.getByRole('button', { name: /acknowledge/i })).toHaveCount(0);
+  });
+
+  test('a supervisor can acknowledge a fault', async ({ page }) => {
+    await signIn(page, 'supervisor');
+    const ackButton = page.getByRole('button', { name: /acknowledge/i }).first();
+    await expect(ackButton).toBeVisible();
+    await ackButton.click();
+    // The row flips to an acknowledged marker naming the supervisor.
+    await expect(page.getByText(/ack'd by supervisor/i).first()).toBeVisible();
+  });
+});
