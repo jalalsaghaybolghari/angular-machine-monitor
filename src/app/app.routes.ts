@@ -1,13 +1,21 @@
 import { Routes } from '@angular/router';
 
+import { authGuard } from '@core/auth/auth.guard';
+
 /**
  * Every feature route is lazy (`loadComponent`) so a route only pays for its
- * own code. Guards arrive with auth in a later task.
+ * own code. `/login` is public; everything else is behind `authGuard`.
  */
 export const routes: Routes = [
   {
+    path: 'login',
+    loadComponent: () => import('@features/auth/login-page').then((m) => m.LoginPage),
+    title: 'Sign in — Machine Monitor',
+  },
+  {
     path: '',
     pathMatch: 'full',
+    canActivate: [authGuard],
     loadComponent: () => import('@features/fleet/fleet-page').then((m) => m.FleetPage),
     title: 'Fleet overview — Machine Monitor',
   },

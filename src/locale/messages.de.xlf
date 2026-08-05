@@ -114,6 +114,38 @@
         <source><x id="count" equiv-text="hours"/> h ago</source>
         <target>vor <x id="count" equiv-text="hours"/> h</target>
       </trans-unit>
+      <trans-unit id="app.signOut" datatype="html">
+        <source> Sign out </source>
+        <target> Abmelden </target>
+      </trans-unit>
+      <trans-unit id="login.heading" datatype="html">
+        <source>Sign in</source>
+        <target>Anmelden</target>
+      </trans-unit>
+      <trans-unit id="login.failed" datatype="html">
+        <source> Sign-in failed. Check your username and password. </source>
+        <target> Anmeldung fehlgeschlagen. Bitte Benutzername und Passwort prüfen. </target>
+      </trans-unit>
+      <trans-unit id="login.username" datatype="html">
+        <source>Username</source>
+        <target>Benutzername</target>
+      </trans-unit>
+      <trans-unit id="login.password" datatype="html">
+        <source>Password</source>
+        <target>Passwort</target>
+      </trans-unit>
+      <trans-unit id="login.submitting" datatype="html">
+        <source>Signing in…</source>
+        <target>Anmeldung läuft…</target>
+      </trans-unit>
+      <trans-unit id="login.submit" datatype="html">
+        <source>Sign in</source>
+        <target>Anmelden</target>
+      </trans-unit>
+      <trans-unit id="login.demoHint" datatype="html">
+        <source> Demo accounts: <x id="START_TAG_CODE" ctype="x-code" equiv-text="&lt;code&gt;"/>operator<x id="CLOSE_TAG_CODE" ctype="x-code" equiv-text="&lt;/code&gt;"/> / <x id="START_TAG_CODE" ctype="x-code" equiv-text="&lt;code&gt;"/>operator<x id="CLOSE_TAG_CODE" ctype="x-code" equiv-text="&lt;/code&gt;"/> and <x id="START_TAG_CODE" ctype="x-code" equiv-text="&lt;code&gt;"/>supervisor<x id="CLOSE_TAG_CODE" ctype="x-code" equiv-text="&lt;/code&gt;"/> / <x id="START_TAG_CODE" ctype="x-code" equiv-text="&lt;code&gt;"/>supervisor<x id="CLOSE_TAG_CODE" ctype="x-code" equiv-text="&lt;/code&gt;"/>. </source>
+        <target> Demo-Konten: <x id="START_TAG_CODE" ctype="x-code" equiv-text="&lt;code&gt;"/>operator<x id="CLOSE_TAG_CODE" ctype="x-code" equiv-text="&lt;/code&gt;"/> / <x id="START_TAG_CODE" ctype="x-code" equiv-text="&lt;code&gt;"/>operator<x id="CLOSE_TAG_CODE" ctype="x-code" equiv-text="&lt;/code&gt;"/> und <x id="START_TAG_CODE" ctype="x-code" equiv-text="&lt;code&gt;"/>supervisor<x id="CLOSE_TAG_CODE" ctype="x-code" equiv-text="&lt;/code&gt;"/> / <x id="START_TAG_CODE" ctype="x-code" equiv-text="&lt;code&gt;"/>supervisor<x id="CLOSE_TAG_CODE" ctype="x-code" equiv-text="&lt;/code&gt;"/>. </target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

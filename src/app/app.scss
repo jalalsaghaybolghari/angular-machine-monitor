@@ -6,9 +6,48 @@
 .masthead {
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: var(--mm-space-4);
   padding: var(--mm-space-4) var(--mm-space-5);
   background: var(--mm-surface);
   border-bottom: 1px solid var(--mm-border);
+}
+
+.masthead__user {
+  display: flex;
+  align-items: center;
+  gap: var(--mm-space-3);
+}
+
+.masthead__who {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+  text-align: right;
+}
+
+.masthead__name {
+  font-weight: 600;
+}
+
+.masthead__role {
+  font-size: 0.75rem;
+  color: var(--mm-text-muted);
+  text-transform: capitalize;
+}
+
+.masthead__signout {
+  min-height: var(--mm-target);
+  padding: 0 var(--mm-space-3);
+  background: transparent;
+  color: var(--mm-text);
+  border: 1px solid var(--mm-border);
+  border-radius: var(--mm-radius-sm);
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--mm-accent);
+  }
 }
 
 .masthead__brand {

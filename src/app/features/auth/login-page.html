@@ -1,0 +1,46 @@
+<section class="login" aria-labelledby="login-heading">
+  <h1 id="login-heading" i18n="@@login.heading">Sign in</h1>
+
+  <form class="login__form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    @if (failed()) {
+      <p class="login__error" role="alert" i18n="@@login.failed">
+        Sign-in failed. Check your username and password.
+      </p>
+    }
+
+    <div class="field">
+      <label for="username" i18n="@@login.username">Username</label>
+      <input
+        id="username"
+        type="text"
+        autocomplete="username"
+        formControlName="username"
+        [attr.aria-invalid]="form.controls.username.touched && form.controls.username.invalid"
+      />
+    </div>
+
+    <div class="field">
+      <label for="password" i18n="@@login.password">Password</label>
+      <input
+        id="password"
+        type="password"
+        autocomplete="current-password"
+        formControlName="password"
+        [attr.aria-invalid]="form.controls.password.touched && form.controls.password.invalid"
+      />
+    </div>
+
+    <button type="submit" class="login__submit" [disabled]="submitting()">
+      @if (submitting()) {
+        <span i18n="@@login.submitting">Signing in…</span>
+      } @else {
+        <span i18n="@@login.submit">Sign in</span>
+      }
+    </button>
+  </form>
+
+  <p class="login__hint" i18n="@@login.demoHint">
+    Demo accounts: <code>operator</code> / <code>operator</code> and
+    <code>supervisor</code> / <code>supervisor</code>.
+  </p>
+</section>

@@ -5,6 +5,18 @@
     <span class="masthead__mark" aria-hidden="true">▮▮</span>
     <span class="masthead__title" i18n="@@app.title">Machine Monitor</span>
   </div>
+
+  @if (user(); as u) {
+    <div class="masthead__user">
+      <span class="masthead__who">
+        <span class="masthead__name">{{ u.displayName }}</span>
+        <span class="masthead__role">{{ u.roles.join(', ') }}</span>
+      </span>
+      <button type="button" class="masthead__signout" (click)="signOut()" i18n="@@app.signOut">
+        Sign out
+      </button>
+    </div>
+  }
 </header>
 
 <main id="main" class="shell" tabindex="-1">
