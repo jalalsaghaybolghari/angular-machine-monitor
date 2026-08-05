@@ -1,0 +1,53 @@
+{
+  "name": "angular-machine-monitor",
+  "version": "0.1.0",
+  "description": "Real-time monitoring dashboard for an industrial machine fleet, with a retrieval-grounded maintenance assistant.",
+  "private": true,
+  "packageManager": "npm@11.16.0",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    "dev": "concurrently -n web,api -c cyan,magenta \"ng serve\" \"npm --prefix server run dev\"",
+    "build": "ng build",
+    "build:de": "ng build --localize",
+    "watch": "ng build --watch --configuration development",
+    "test": "ng test",
+    "test:cov": "ng test --coverage",
+    "e2e": "playwright test",
+    "evals": "node --import tsx evals/run-evals.ts",
+    "lint": "ng lint",
+    "extract-i18n": "ng extract-i18n --output-path src/locale --out-file messages.xlf"
+  },
+  "dependencies": {
+    "@angular/common": "^21.2.0",
+    "@angular/compiler": "^21.2.0",
+    "@angular/core": "^21.2.0",
+    "@angular/forms": "^21.2.0",
+    "@angular/localize": "^21.2.0",
+    "@angular/platform-browser": "^21.2.0",
+    "@angular/router": "^21.2.0",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@angular/build": "^21.2.20",
+    "@angular/cli": "^21.2.20",
+    "@angular/compiler-cli": "^21.2.0",
+    "@axe-core/playwright": "^4.10.1",
+    "@eslint/js": "^9.20.0",
+    "@playwright/test": "^1.50.0",
+    "@vitest/coverage-v8": "^4.0.8",
+    "angular-eslint": "^21.0.0",
+    "concurrently": "^9.1.2",
+    "eslint": "^9.20.0",
+    "jsdom": "^28.0.0",
+    "prettier": "^3.8.1",
+    "tsx": "^4.19.2",
+    "typescript": "~5.9.2",
+    "typescript-eslint": "^8.24.0",
+    "vitest": "^4.0.8"
+  }
+}
