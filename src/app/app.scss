@@ -1,0 +1,35 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.masthead {
+  display: flex;
+  align-items: center;
+  padding: var(--mm-space-4) var(--mm-space-5);
+  background: var(--mm-surface);
+  border-bottom: 1px solid var(--mm-border);
+}
+
+.masthead__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--mm-space-3);
+}
+
+.masthead__mark {
+  color: var(--mm-accent);
+  letter-spacing: -2px;
+}
+
+.masthead__title {
+  font-weight: 700;
+  font-size: 1.125rem;
+}
+
+.shell {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--mm-space-6) var(--mm-space-5);
+  outline: none;
+}

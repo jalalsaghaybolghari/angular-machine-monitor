@@ -1,0 +1,50 @@
+// Design tokens — the single source of colour, spacing, and type.
+//
+// Every component reads these via `var(--mm-*)`. No component hard-codes a
+// colour: a reviewer greps for `#` in a component and finds nothing. Status
+// colour is paired with a glyph and text everywhere it appears, so colour is
+// never the sole carrier of meaning (WCAG 1.4.1).
+
+:root {
+  // Surfaces
+  --mm-bg: #0f1115;
+  --mm-surface: #171a21;
+  --mm-surface-raised: #1e222b;
+  --mm-border: #2b303b;
+
+  // Text — contrast checked against --mm-surface for WCAG 2.2 AA
+  --mm-text: #e7eaf0;
+  --mm-text-muted: #9aa3b2;
+  --mm-text-inverse: #0f1115;
+
+  // Brand / interactive
+  --mm-accent: #4c9aff;
+  --mm-accent-strong: #2f7be0;
+  --mm-focus: #ffd166;
+
+  // Machine status — always accompanied by a glyph + label in the UI
+  --mm-status-running: #34c759;
+  --mm-status-idle: #8a94a6;
+  --mm-status-fault: #ff5c5c;
+  --mm-status-maintenance: #ffb020;
+
+  // Spacing scale (4px base)
+  --mm-space-1: 0.25rem;
+  --mm-space-2: 0.5rem;
+  --mm-space-3: 0.75rem;
+  --mm-space-4: 1rem;
+  --mm-space-5: 1.5rem;
+  --mm-space-6: 2rem;
+
+  // Radius & elevation
+  --mm-radius: 0.5rem;
+  --mm-radius-sm: 0.25rem;
+  --mm-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 16px rgba(0, 0, 0, 0.24);
+
+  // Type
+  --mm-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mm-font-mono: ui-monospace, "SF Mono", "Cascadia Code", monospace;
+
+  // Minimum interactive target (WCAG 2.2 AA — 2.5.8)
+  --mm-target: 44px;
+}

@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file source-language="en-US" target-language="de" datatype="plaintext" original="ng2.template">
+    <body>
+      <trans-unit id="app.skipLink" datatype="html">
+        <source>Skip to main content</source>
+        <target>Zum Hauptinhalt springen</target>
+      </trans-unit>
+      <trans-unit id="app.title" datatype="html">
+        <source>Machine Monitor</source>
+        <target>Maschinen-Monitor</target>
+      </trans-unit>
+      <trans-unit id="fleet.heading" datatype="html">
+        <source>Fleet overview</source>
+        <target>Flottenübersicht</target>
+      </trans-unit>
+      <trans-unit id="fleet.subtitle" datatype="html">
+        <source> Live status across every machine on the floor. </source>
+        <target> Live-Status aller Maschinen in der Halle. </target>
+      </trans-unit>
+      <trans-unit id="fleet.reload" datatype="html">
+        <source> Reload </source>
+        <target> Neu laden </target>
+      </trans-unit>
+      <trans-unit id="fleet.ribbonLabel" datatype="html">
+        <source>Fleet summary by status</source>
+        <target>Flottenzusammenfassung nach Status</target>
+      </trans-unit>
+      <trans-unit id="fleet.status.loading" datatype="html">
+        <source>Loading fleet…</source>
+        <target>Flotte wird geladen…</target>
+      </trans-unit>
+      <trans-unit id="fleet.status.ready" datatype="html">
+        <source><x id="INTERPOLATION" equiv-text="{{ total() }}"/> machines loaded.</source>
+        <target><x id="INTERPOLATION" equiv-text="{{ total() }}"/> Maschinen geladen.</target>
+      </trans-unit>
+      <trans-unit id="fleet.status.error" datatype="html">
+        <source>Could not load the fleet.</source>
+        <target>Flotte konnte nicht geladen werden.</target>
+      </trans-unit>
+      <trans-unit id="fleet.error.body" datatype="html">
+        <source>The fleet could not be loaded. The API may be offline.</source>
+        <target>Die Flotte konnte nicht geladen werden. Die API ist möglicherweise offline.</target>
+      </trans-unit>
+      <trans-unit id="fleet.retry" datatype="html">
+        <source> Try again </source>
+        <target> Erneut versuchen </target>
+      </trans-unit>
+      <trans-unit id="fleet.table.caption" datatype="html">
+        <source> Machines with current status, temperature, error rate and last update. </source>
+        <target> Maschinen mit aktuellem Status, Temperatur, Fehlerrate und letzter Aktualisierung. </target>
+      </trans-unit>
+      <trans-unit id="fleet.col.tag" datatype="html">
+        <source>Tag</source>
+        <target>Kennung</target>
+      </trans-unit>
+      <trans-unit id="fleet.col.name" datatype="html">
+        <source>Machine</source>
+        <target>Maschine</target>
+      </trans-unit>
+      <trans-unit id="fleet.col.line" datatype="html">
+        <source>Line</source>
+        <target>Linie</target>
+      </trans-unit>
+      <trans-unit id="fleet.col.status" datatype="html">
+        <source>Status</source>
+        <target>Status</target>
+      </trans-unit>
+      <trans-unit id="fleet.col.temp" datatype="html">
+        <source>Temp (°C)</source>
+        <target>Temp (°C)</target>
+      </trans-unit>
+      <trans-unit id="fleet.col.error" datatype="html">
+        <source>Errors ‰</source>
+        <target>Fehler ‰</target>
+      </trans-unit>
+      <trans-unit id="fleet.col.updated" datatype="html">
+        <source>Updated</source>
+        <target>Aktualisiert</target>
+      </trans-unit>
+      <trans-unit id="fleet.loadingRow" datatype="html">
+        <source>Loading machines…</source>
+        <target>Maschinen werden geladen…</target>
+      </trans-unit>
+      <trans-unit id="fleet.emptyRow" datatype="html">
+        <source>No machines to show.</source>
+        <target>Keine Maschinen vorhanden.</target>
+      </trans-unit>
+      <trans-unit id="status.running" datatype="html">
+        <source>Running</source>
+        <target>In Betrieb</target>
+      </trans-unit>
+      <trans-unit id="status.idle" datatype="html">
+        <source>Idle</source>
+        <target>Leerlauf</target>
+      </trans-unit>
+      <trans-unit id="status.maintenance" datatype="html">
+        <source>Maintenance</source>
+        <target>Wartung</target>
+      </trans-unit>
+      <trans-unit id="status.fault" datatype="html">
+        <source>Fault</source>
+        <target>Störung</target>
+      </trans-unit>
+      <trans-unit id="relativeTime.seconds" datatype="html">
+        <source><x id="count" equiv-text="seconds"/> s ago</source>
+        <target>vor <x id="count" equiv-text="seconds"/> s</target>
+      </trans-unit>
+      <trans-unit id="relativeTime.minutes" datatype="html">
+        <source><x id="count" equiv-text="minutes"/> min ago</source>
+        <target>vor <x id="count" equiv-text="minutes"/> min</target>
+      </trans-unit>
+      <trans-unit id="relativeTime.hours" datatype="html">
+        <source><x id="count" equiv-text="hours"/> h ago</source>
+        <target>vor <x id="count" equiv-text="hours"/> h</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

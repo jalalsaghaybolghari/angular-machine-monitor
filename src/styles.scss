@@ -1,0 +1,69 @@
+@use 'styles/tokens';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background: var(--mm-bg);
+  color: var(--mm-text);
+  font-family: var(--mm-font);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+// A visible focus ring on every focusable thing. Never removed without a
+// replacement — keyboard users must always see where they are.
+:focus-visible {
+  outline: 3px solid var(--mm-focus);
+  outline-offset: 2px;
+}
+
+// Utility: content available to screen readers but visually hidden.
+.mm-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+// Skip link — first tab stop, jumps to main content.
+.mm-skip-link {
+  position: absolute;
+  left: var(--mm-space-2);
+  top: -3rem;
+  z-index: 100;
+  padding: var(--mm-space-2) var(--mm-space-3);
+  background: var(--mm-accent);
+  color: var(--mm-text-inverse);
+  border-radius: var(--mm-radius-sm);
+  transition: top 0.15s ease;
+
+  &:focus {
+    top: var(--mm-space-2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
