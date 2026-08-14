@@ -174,3 +174,37 @@ tbody tr:last-child td {
   font-size: 0.8125rem;
   color: var(--mm-text-muted);
 }
+
+.fleet__assistant {
+  margin-top: var(--mm-space-5);
+}
+
+.assistant-placeholder {
+  width: 100%;
+  min-height: var(--mm-target);
+  padding: 0 var(--mm-space-4);
+  background: var(--mm-surface);
+  color: var(--mm-text);
+  border: 1px dashed var(--mm-border);
+  border-radius: var(--mm-radius);
+  font-size: 0.9375rem;
+  text-align: left;
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--mm-accent);
+  }
+}
+
+.assistant-loading,
+.assistant-load-error {
+  padding: var(--mm-space-4);
+  margin: 0;
+  background: var(--mm-surface);
+  border: 1px solid var(--mm-border);
+  border-radius: var(--mm-radius);
+}
+
+.assistant-load-error {
+  border-color: var(--mm-status-fault);
+}

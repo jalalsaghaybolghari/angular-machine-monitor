@@ -1,0 +1,64 @@
+<section class="assistant" aria-labelledby="assistant-heading">
+  <h2 id="assistant-heading" i18n="@@assistant.heading">Maintenance assistant</h2>
+  <p class="assistant__hint" i18n="@@assistant.hint">
+    Ask about faults, drive temperature, error rates or maintenance intervals. Answers are
+    grounded in the maintenance knowledge base and cited, or refused if nothing matches.
+  </p>
+
+  <form class="assistant__form" [formGroup]="form" (ngSubmit)="ask()" novalidate>
+    <div class="field">
+      <label for="assistant-question" i18n="@@assistant.question.label">Your question</label>
+      <textarea
+        id="assistant-question"
+        rows="2"
+        formControlName="question"
+        [attr.aria-invalid]="form.controls.question.touched && form.controls.question.invalid"
+      ></textarea>
+    </div>
+    <button type="submit" class="assistant__submit" [disabled]="asking()">
+      @if (asking()) {
+        <span i18n="@@assistant.asking">Asking…</span>
+      } @else {
+        <span i18n="@@assistant.ask">Ask</span>
+      }
+    </button>
+  </form>
+
+  <!-- Polite live region: never steals focus from an operator mid-task. -->
+  <p class="mm-visually-hidden" role="status" aria-live="polite">
+    @if (asking()) {
+      <span i18n="@@assistant.status.asking">Asking the assistant…</span>
+    } @else if (failed()) {
+      <span i18n="@@assistant.status.failed">The assistant could not be reached.</span>
+    } @else if (result(); as r) {
+      @if (r.refused) {
+        <span i18n="@@assistant.status.refused">The assistant declined to answer.</span>
+      } @else {
+        <span i18n="@@assistant.status.answered">The assistant answered.</span>
+      }
+    }
+  </p>
+
+  @if (failed()) {
+    <p class="assistant__error" role="alert" i18n="@@assistant.error">
+      Could not reach the assistant. Try again in a moment.
+    </p>
+  }
+
+  @if (result(); as r) {
+    <div class="assistant__answer" [class.assistant__answer--refused]="r.refused">
+      <p>{{ r.answer }}</p>
+      @if (r.citations.length) {
+        <ul
+          class="assistant__citations"
+          aria-label="Sources"
+          i18n-aria-label="@@assistant.sourcesLabel"
+        >
+          @for (c of r.citations; track c.id) {
+            <li class="assistant__citation">{{ c.title }}</li>
+          }
+        </ul>
+      }
+    </div>
+  }
+</section>

@@ -52,6 +52,4 @@ testem.log
 Thumbs.db
 
 # Local-only working notes (not part of the published project)
-/CLAUDE.md
-/TASKS.md
-/COMMITS.md
+*.md

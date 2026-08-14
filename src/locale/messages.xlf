@@ -58,6 +58,83 @@
           <context context-type="linenumber">101</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="assistant.heading" datatype="html">
+        <source>Maintenance assistant</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/assistant/assistant-panel.html</context>
+          <context context-type="linenumber">2,3</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="assistant.hint" datatype="html">
+        <source> Ask about faults, drive temperature, error rates or maintenance intervals. Answers are grounded in the maintenance knowledge base and cited, or refused if nothing matches. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/assistant/assistant-panel.html</context>
+          <context context-type="linenumber">4,8</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="assistant.question.label" datatype="html">
+        <source>Your question</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/assistant/assistant-panel.html</context>
+          <context context-type="linenumber">10,12</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="assistant.asking" datatype="html">
+        <source>Asking…</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/assistant/assistant-panel.html</context>
+          <context context-type="linenumber">20,22</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="assistant.ask" datatype="html">
+        <source>Ask</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/assistant/assistant-panel.html</context>
+          <context context-type="linenumber">22,24</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="assistant.status.asking" datatype="html">
+        <source>Asking the assistant…</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/assistant/assistant-panel.html</context>
+          <context context-type="linenumber">30,32</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="assistant.status.failed" datatype="html">
+        <source>The assistant could not be reached.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/assistant/assistant-panel.html</context>
+          <context context-type="linenumber">32,33</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="assistant.status.refused" datatype="html">
+        <source>The assistant declined to answer.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/assistant/assistant-panel.html</context>
+          <context context-type="linenumber">35,37</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="assistant.status.answered" datatype="html">
+        <source>The assistant answered.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/assistant/assistant-panel.html</context>
+          <context context-type="linenumber">37,42</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="assistant.error" datatype="html">
+        <source> Could not reach the assistant. Try again in a moment. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/assistant/assistant-panel.html</context>
+          <context context-type="linenumber">44,48</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="assistant.sourcesLabel" datatype="html">
+        <source>Sources</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/assistant/assistant-panel.html</context>
+          <context context-type="linenumber">55</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="login.heading" datatype="html">
         <source>Sign in</source>
         <context-group purpose="location">
@@ -398,11 +475,32 @@
           <context context-type="linenumber">112,114</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="assistant.placeholder" datatype="html">
+        <source> Ask the maintenance assistant about faults, temperature or maintenance intervals </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/fleet/fleet-page.html</context>
+          <context context-type="linenumber">127,129</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="assistant.loading" datatype="html">
+        <source> Loading assistant… </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/fleet/fleet-page.html</context>
+          <context context-type="linenumber">131,133</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="assistant.loadError" datatype="html">
+        <source> The assistant panel could not be loaded. Reload the page to try again. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/fleet/fleet-page.html</context>
+          <context context-type="linenumber">135,139</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="status.running" datatype="html">
         <source>Running</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/fleet/fleet-page.ts</context>
-          <context context-type="linenumber">80</context>
+          <context context-type="linenumber">81</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/status-badge/status-badge.ts</context>
@@ -413,7 +511,7 @@
         <source>Idle</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/fleet/fleet-page.ts</context>
-          <context context-type="linenumber">81</context>
+          <context context-type="linenumber">82</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/status-badge/status-badge.ts</context>
@@ -424,7 +522,7 @@
         <source>Maintenance</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/fleet/fleet-page.ts</context>
-          <context context-type="linenumber">82</context>
+          <context context-type="linenumber">83</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/status-badge/status-badge.ts</context>
@@ -435,7 +533,7 @@
         <source>Fault</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/fleet/fleet-page.ts</context>
-          <context context-type="linenumber">83</context>
+          <context context-type="linenumber">84</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/status-badge/status-badge.ts</context>

@@ -350,6 +350,62 @@
         <source><x id="INTERPOLATION" equiv-text="{{ dataSource.total() }}"/> events match.</source>
         <target><x id="INTERPOLATION" equiv-text="{{ dataSource.total() }}"/> Ereignisse entsprechen.</target>
       </trans-unit>
+      <trans-unit id="assistant.heading" datatype="html">
+        <source>Maintenance assistant</source>
+        <target>Wartungsassistent</target>
+      </trans-unit>
+      <trans-unit id="assistant.hint" datatype="html">
+        <source> Ask about faults, drive temperature, error rates or maintenance intervals. Answers are grounded in the maintenance knowledge base and cited, or refused if nothing matches. </source>
+        <target> Fragen Sie nach Störungen, Antriebstemperatur, Fehlerraten oder Wartungsintervallen. Antworten stützen sich auf die Wartungswissensdatenbank und sind mit Quellen belegt, oder werden abgelehnt, wenn nichts passt. </target>
+      </trans-unit>
+      <trans-unit id="assistant.question.label" datatype="html">
+        <source>Your question</source>
+        <target>Ihre Frage</target>
+      </trans-unit>
+      <trans-unit id="assistant.asking" datatype="html">
+        <source>Asking…</source>
+        <target>Wird gefragt…</target>
+      </trans-unit>
+      <trans-unit id="assistant.ask" datatype="html">
+        <source>Ask</source>
+        <target>Fragen</target>
+      </trans-unit>
+      <trans-unit id="assistant.status.asking" datatype="html">
+        <source>Asking the assistant…</source>
+        <target>Der Assistent wird gefragt…</target>
+      </trans-unit>
+      <trans-unit id="assistant.status.failed" datatype="html">
+        <source>The assistant could not be reached.</source>
+        <target>Der Assistent konnte nicht erreicht werden.</target>
+      </trans-unit>
+      <trans-unit id="assistant.status.refused" datatype="html">
+        <source>The assistant declined to answer.</source>
+        <target>Der Assistent hat die Antwort abgelehnt.</target>
+      </trans-unit>
+      <trans-unit id="assistant.status.answered" datatype="html">
+        <source>The assistant answered.</source>
+        <target>Der Assistent hat geantwortet.</target>
+      </trans-unit>
+      <trans-unit id="assistant.error" datatype="html">
+        <source> Could not reach the assistant. Try again in a moment. </source>
+        <target> Der Assistent konnte nicht erreicht werden. Versuchen Sie es gleich noch einmal. </target>
+      </trans-unit>
+      <trans-unit id="assistant.sourcesLabel" datatype="html">
+        <source>Sources</source>
+        <target>Quellen</target>
+      </trans-unit>
+      <trans-unit id="assistant.placeholder" datatype="html">
+        <source> Ask the maintenance assistant about faults, temperature or maintenance intervals </source>
+        <target> Wartungsassistenten zu Störungen, Temperatur oder Wartungsintervallen befragen </target>
+      </trans-unit>
+      <trans-unit id="assistant.loading" datatype="html">
+        <source> Loading assistant… </source>
+        <target> Assistent wird geladen… </target>
+      </trans-unit>
+      <trans-unit id="assistant.loadError" datatype="html">
+        <source> The assistant panel could not be loaded. Reload the page to try again. </source>
+        <target> Der Assistenzbereich konnte nicht geladen werden. Laden Sie die Seite neu, um es erneut zu versuchen. </target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

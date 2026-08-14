@@ -118,4 +118,22 @@
       </table>
     }
   }
+
+  <div class="fleet__assistant">
+    @defer (on interaction) {
+      <mm-assistant-panel />
+    } @placeholder {
+      <button type="button" class="assistant-placeholder" i18n="@@assistant.placeholder">
+        Ask the maintenance assistant about faults, temperature or maintenance intervals
+      </button>
+    } @loading {
+      <p class="assistant-loading" role="status" aria-live="polite" i18n="@@assistant.loading">
+        Loading assistant…
+      </p>
+    } @error {
+      <p class="assistant-load-error" role="alert" i18n="@@assistant.loadError">
+        The assistant panel could not be loaded. Reload the page to try again.
+      </p>
+    }
+  </div>
 </section>

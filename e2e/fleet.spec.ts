@@ -113,6 +113,33 @@ test.describe('Events log (virtualised)', () => {
   });
 });
 
+test.describe('Maintenance assistant (deferred panel)', () => {
+  test('opens on interaction and answers a grounded question with a citation', async ({ page }) => {
+    await signIn(page, 'operator');
+    // The panel is @defer (on interaction) — absent until the placeholder is used.
+    await expect(page.getByRole('textbox', { name: /your question/i })).toHaveCount(0);
+    await page.getByRole('button', { name: /ask the maintenance assistant/i }).click();
+
+    const question = page.getByRole('textbox', { name: /your question/i });
+    await question.fill('What temperature counts as a fault?');
+    await page.getByRole('button', { name: /^ask$/i }).click();
+
+    await expect(page.locator('.assistant__answer')).toBeVisible();
+    await expect(page.locator('.assistant__answer--refused')).toHaveCount(0);
+    await expect(page.locator('.assistant__citation').first()).toBeVisible();
+  });
+
+  test('the loaded assistant panel has no WCAG 2.2 AA violations', async ({ page }) => {
+    await signIn(page, 'supervisor');
+    await page.getByRole('button', { name: /ask the maintenance assistant/i }).click();
+    await expect(page.getByRole('textbox', { name: /your question/i })).toBeVisible();
+    const results = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+      .analyze();
+    expect(results.violations).toEqual([]);
+  });
+});
+
 test.describe('Acknowledge (role gate)', () => {
   test('an operator sees no acknowledge control', async ({ page }) => {
     await signIn(page, 'operator');

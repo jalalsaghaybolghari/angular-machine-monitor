@@ -1,0 +1,117 @@
+:host {
+  display: block;
+}
+
+.assistant {
+  padding: var(--mm-space-5);
+  background: var(--mm-surface);
+  border: 1px solid var(--mm-border);
+  border-radius: var(--mm-radius);
+}
+
+h2 {
+  margin: 0 0 var(--mm-space-1);
+  font-size: 1.125rem;
+}
+
+.assistant__hint {
+  margin: 0 0 var(--mm-space-4);
+  color: var(--mm-text-muted);
+  font-size: 0.875rem;
+}
+
+.assistant__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mm-space-3);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mm-space-1);
+}
+
+label {
+  font-size: 0.875rem;
+  color: var(--mm-text-muted);
+}
+
+textarea {
+  min-height: var(--mm-target);
+  padding: var(--mm-space-2) var(--mm-space-3);
+  background: var(--mm-bg);
+  color: var(--mm-text);
+  border: 1px solid var(--mm-border);
+  border-radius: var(--mm-radius-sm);
+  font: inherit;
+  resize: vertical;
+
+  &[aria-invalid='true'] {
+    border-color: var(--mm-status-fault);
+  }
+}
+
+.assistant__submit {
+  align-self: flex-start;
+  min-height: var(--mm-target);
+  min-width: var(--mm-target);
+  padding: 0 var(--mm-space-4);
+  background: var(--mm-accent);
+  color: var(--mm-text-inverse);
+  border: 0;
+  border-radius: var(--mm-radius-sm);
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background: var(--mm-accent-strong);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: progress;
+  }
+}
+
+.assistant__error {
+  margin: var(--mm-space-4) 0 0;
+  padding: var(--mm-space-3);
+  background: color-mix(in srgb, var(--mm-status-fault) 15%, transparent);
+  border: 1px solid var(--mm-status-fault);
+  border-radius: var(--mm-radius-sm);
+}
+
+.assistant__answer {
+  margin: var(--mm-space-4) 0 0;
+  padding: var(--mm-space-3) var(--mm-space-4);
+  background: var(--mm-surface-raised);
+  border: 1px solid var(--mm-border);
+  border-radius: var(--mm-radius-sm);
+
+  p {
+    margin: 0;
+  }
+
+  &--refused {
+    border-color: var(--mm-status-maintenance);
+  }
+}
+
+.assistant__citations {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mm-space-2);
+  margin: var(--mm-space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.assistant__citation {
+  padding: var(--mm-space-1) var(--mm-space-2);
+  background: var(--mm-surface);
+  border: 1px solid var(--mm-border);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  color: var(--mm-text-muted);
+}
